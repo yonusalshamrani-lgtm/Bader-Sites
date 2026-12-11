@@ -1,0 +1,3172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>الفصل الثالث: المعادلات الخطية والدوال — دليل تفاعلي للصف الأول المتوسط</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts (Arabic RTL priority + Riso fallback) */
+      --font-headline: 'Cairo', 'Archivo', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Work Sans', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'Space Mono', monospace;
+      --font-mono: 'Space Mono', 'IBM Plex Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: -3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: -5px 5px 0 var(--secondary);
+      --offset-blue: -5px 5px 0 var(--primary);
+      --offset-sm: -3px 3px 0 var(--primary);
+      --offset-sm-pink: -3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.08) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Shared Semantic & Focus */
+      --positive: #0f766e;
+      --positive-bg: #d1fae5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error-bg: #fee2e2;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h1.misregister { font-size: var(--display-size); }
+    h2.misregister { font-size: var(--headline-size); }
+
+    h3.subhead {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .highlight-mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    /* Riso Stamp Labels */
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .stamp.stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+    .stamp.stamp-pink {
+      background: var(--secondary);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+    .stamp.stamp-done {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .stamp.stamp-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+
+    /* Riso Ink Block */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      position: relative;
+    }
+    .ink-block.alt-stock {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+    .ink-block.blue-shadow {
+      box-shadow: var(--offset-blue);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(-1px, 1px);
+      box-shadow: -1px 1px 0 var(--primary);
+    }
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(-1px, 1px);
+      box-shadow: -1px 1px 0 var(--primary);
+    }
+    .btn-blue {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .btn-blue:hover:not(:disabled) {
+      transform: translate(-1px, 1px);
+      box-shadow: -1px 1px 0 var(--secondary);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(-1px, 1px);
+      box-shadow: -1px 1px 0 var(--primary);
+    }
+
+    /* Links */
+    .riso-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--secondary);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+    .riso-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Header & Masthead */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-md);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    /* Key Figure Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi-note {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Navigation Map Bar */
+    .toc-nav {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .toc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .toc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--offset-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-pill:hover {
+      background: var(--primary-container);
+      transform: translate(-1px, 1px);
+    }
+    .toc-pill.is-done {
+      background: var(--positive-bg);
+    }
+    .toc-pill.is-exam {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .toc-pill.is-final {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    /* Section Dividers */
+    .section-rule {
+      border: 0;
+      border-top: 2px solid var(--outline);
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+    }
+    .section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    /* Lesson Layout */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-md);
+    }
+    .lesson-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Math formatting (BiDi-safe RTL) */
+    .math-box {
+      display: inline-block;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15em;
+      color: var(--on-surface);
+      margin-block: var(--space-xs);
+    }
+    .math-inline {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--primary);
+      padding-inline: 2px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin-inline: 0.25em;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+    .frac .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 0.35em 2px;
+    }
+    .frac .den {
+      padding: 2px 0.35em 0;
+    }
+
+    /* Example Steps */
+    .vocab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+    }
+    .vocab-chip {
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .example-box {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+    .step-line:last-child { border-bottom: 0; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-sm);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .riso-select, .riso-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .riso-select {
+      padding-left: var(--space-xl);
+    }
+    .riso-range {
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .lab-stage {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      background: var(--surface-container-low);
+    }
+    .lab-feedback.is-good {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .lab-feedback.is-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Tables */
+    .riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+    }
+    .riso-table th {
+      background: var(--surface-container);
+      border-bottom: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .riso-table td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      font-weight: 600;
+    }
+    .riso-table tr.is-active {
+      background: var(--primary-container);
+    }
+
+    /* Practice Quiz Cards */
+    .practice-wrap {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: space-between;
+    }
+    .q-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .q-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      text-align: right;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: translate(-1px, 0);
+    }
+    .opt-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm);
+    }
+    .opt-btn.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      box-shadow: var(--offset-sm);
+    }
+    .opt-btn.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .q-explain {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 1px solid var(--outline);
+      display: none;
+    }
+    .q-explain.show { display: block; }
+    .q-explain.ok { background: var(--positive-bg); color: var(--positive); }
+    .q-explain.bad { background: var(--error-bg); color: var(--error); }
+
+    /* Chapter Tests Section */
+    .test-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--offset-sm);
+    }
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .exam-question-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .exam-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--outline);
+    }
+    .result-banner {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-md);
+    }
+    .result-banner.show { display: grid; }
+
+    /* Final Exam Section */
+    .final-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-dot.answered { background: var(--primary-container); }
+    .q-dot.current { background: var(--primary); color: var(--on-primary); }
+    .q-dot.correct { background: var(--positive-bg); color: var(--positive); }
+    .q-dot.wrong { background: var(--error-bg); color: var(--error); }
+
+    .chart-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 300px;
+      position: relative;
+    }
+    .readiness-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* SVG helpers */
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Visual token mappings for Labs */
+    .word-map-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: center;
+    }
+    .word-token {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: 2px;
+    }
+    .word-token .ar { font-weight: 700; font-size: 0.95rem; }
+    .word-token .sym { font-family: var(--font-headline); font-weight: 900; font-size: 1.25rem; color: var(--primary); }
+
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+    .flow-node {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      text-align: center;
+      min-width: 84px;
+    }
+    .flow-node.is-active {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm);
+    }
+    .flow-node.is-solved {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .footer-note {
+      padding: var(--space-lg);
+      border-top: 2px solid var(--outline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 860px) {
+      .lesson-grid, .readiness-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .masthead, .ink-block, .lab-panel, .practice-wrap {
+        padding: var(--space-md);
+      }
+      .masthead-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead" id="top">
+      <div class="masthead-top">
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+          <span class="stamp">مشروع تعليمي مفتوح المصدر</span>
+          <span class="stamp stamp-yellow">الصف الأول المتوسط</span>
+          <span class="stamp stamp-outline">الفصل الثالث</span>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-ghost" onclick="exportProgress()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>تصدير التقدم</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-all-btn" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>إعادة ضبط التقدم</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="misregister">الجبر: المعادلات الخطية والدوال</h1>
+        <p class="lede" style="margin-top:var(--space-md);">
+          دليلك التفاعلي المتكامل لإتقان جميع دروس الفصل الثالث من <span class="highlight-mark">٣-١ إلى ٣-٧</span>. جرّب المختبرات البصرية لكل درس، تدرب على التمارين الفورية، ثم اختبر نفسك في اختبارات الفصل والاختبار النهائي الشامل.
+        </p>
+      </div>
+
+      <!-- KPI TRACKER -->
+      <div class="kpi-grid" aria-label="ملخص تقدم الطالب">
+        <div class="kpi-card">
+          <span class="kpi-label">الدروس المتقنة</span>
+          <span class="kpi-value" id="kpi-lessons">0 / 7</span>
+          <span class="kpi-note" id="kpi-lessons-note">أجب على تمارين كل درس لإتقانه</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">تمارين الدروس الصحيحة</span>
+          <span class="kpi-value" id="kpi-practice">0 / 21</span>
+          <span class="kpi-note" id="kpi-practice-note">٣ تمارين تفاعلية في كل درس</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">جاهزية الاختبار النهائي</span>
+          <span class="kpi-value" id="kpi-readiness">لم يُختبر</span>
+          <span class="kpi-note" id="kpi-readiness-note">أكمل الاختبار النهائي لقياس مستواك</span>
+        </div>
+      </div>
+
+      <!-- JUMP NAV -->
+      <nav class="toc-nav" aria-label="خريطة دروس الفصل الثالث">
+        <div style="font-weight:700; font-size:var(--label-size); color:var(--on-surface-variant);">
+          انتقل مباشرة إلى أي درس أو اختبار:
+        </div>
+        <div class="toc-row" id="toc-lessons">
+          <a class="toc-pill" href="#lesson-3-1" id="nav-3-1">٣-١ العبارات والمعادلات</a>
+          <a class="toc-pill" href="#lesson-3-2" id="nav-3-2">٣-٢ الجمع والطرح</a>
+          <a class="toc-pill" href="#lesson-3-3" id="nav-3-3">٣-٣ معادلات الضرب</a>
+          <a class="toc-pill" href="#lesson-3-4" id="nav-3-4">٣-٤ الحل عكسياً</a>
+          <a class="toc-pill" href="#lesson-3-5" id="nav-3-5">٣-٥ ذات الخطوتين</a>
+          <a class="toc-pill" href="#lesson-3-6" id="nav-3-6">٣-٦ المحيط والمساحة</a>
+          <a class="toc-pill" href="#lesson-3-7" id="nav-3-7">٣-٧ تمثيل الدوال</a>
+        </div>
+        <div class="toc-row">
+          <a class="toc-pill is-exam" href="#chapter-tests">اختبارات الفصل (منتصف الفصل • الفصل • التراكمي)</a>
+          <a class="toc-pill is-final" href="#final-exam">الاختبار النهائي الشامل وقياس الجاهزية</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- LESSON 3-1 -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="lesson-3-1">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div><span class="stamp">الدرس ٣-١</span></div>
+          <h2 class="misregister">كتابة العبارات الجبرية والمعادلات</h2>
+        </div>
+        <span class="stamp stamp-outline" id="badge-3-1">قيد الدراسة</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="ink-block">
+          <h3 class="subhead">الفكرة الأساسية: من الكلمات إلى رموز الجبر</h3>
+          <p style="margin-top:var(--space-sm);">
+            <strong>العبارة الجبرية</strong> هي جملة تحتوي على أعداد ومتغيرات وعملية واحدة على الأقل (مثل <span class="math-inline">س + 5</span>) دون علامة يساوي. أما <strong>المعادلة</strong> فهي جملة تحتوي على إشارة المساواة <span class="math-inline">=</span> (مثل <span class="math-inline">س + 5 = 12</span>).
+          </p>
+          <div class="vocab-row">
+            <span class="vocab-chip">الجمع: مجموع • أكبر من • زاد</span>
+            <span class="vocab-chip">الطرح: أقل من • الفرق • نقص</span>
+            <span class="vocab-chip">الضرب: ضعف (2×) • أمثال</span>
+            <span class="vocab-chip">يساوي (=): الناتج • يبلغ</span>
+          </div>
+          <div class="example-box">
+            <strong>مثال محلول: اكتب العبارة أو المعادلة لكل جملة:</strong>
+            <div class="step-line">
+              <span class="step-num">١</span>
+              <span>«أقل من عدد بـ <bdi dir="ltr">7</bdi> يساوي <bdi dir="ltr">15</bdi>»</span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٢</span>
+              <span>نفرض العدد = <span class="math-inline">س</span>. عبارة «أقل من <span class="math-inline">س</span> بـ <bdi dir="ltr">7</bdi>» تعني نبدأ بـ <span class="math-inline">س</span> ثم نطرح <bdi dir="ltr">7</bdi>:</span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٣</span>
+              <span class="math-box">س − 7 = 15</span>
+              <span style="color:var(--tertiary); font-weight:700;">انتبه: لا تكتب <bdi dir="ltr">7 − س</bdi>!</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3-1 -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="subhead">مختبر الترجمة الجبرية التفاعلي</h3>
+            <span class="stamp stamp-yellow">تفاعلي</span>
+          </div>
+          <div class="lab-controls">
+            <div class="field-group" style="flex:1; min-width:220px;">
+              <label class="field-label" for="lab31-select">اختر جملة لفظية لتحليل تركيبها:</label>
+              <select id="lab31-select" class="riso-select" onchange="updateLab31()">
+                <option value="0">أكبر من عدد بمقدار ٦</option>
+                <option value="1">أقل من عدد بـ ٥ يساوي ١١</option>
+                <option value="2">مثلا عدد مضافاً إليه ٤</option>
+                <option value="3">ثلاثة أمثال عمر أحمد يساوي ٣٦</option>
+                <option value="4">ناتج قسمة عدد على ٤ يساوي ٩</option>
+                <option value="5">الفرق بين ١٨ وعدد ما يساوي ٧</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-stage" id="lab31-stage"></div>
+          <div class="lab-feedback" id="lab31-note"></div>
+        </div>
+      </div>
+
+      <div class="practice-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">تمارين الدرس ٣-١</h3>
+          <span class="stamp stamp-outline" id="prog-3-1">0 / 3 صحيح</span>
+        </div>
+        <div class="practice-grid" id="practice-3-1"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- LESSON 3-2 -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="lesson-3-2">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div><span class="stamp">الدرس ٣-٢</span></div>
+          <h2 class="misregister">معادلات الجمع والطرح</h2>
+        </div>
+        <span class="stamp stamp-outline" id="badge-3-2">قيد الدراسة</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="ink-block alt-stock">
+          <h3 class="subhead">الفكرة الأساسية: قاعدة الميزان العادل</h3>
+          <p style="margin-top:var(--space-sm);">
+            حل المعادلة يعني إيجاد قيمة المتغير التي تجعل الجملة صحيحة. تخيّل المعادلة <span class="highlight-mark">كميزان ذي كفتين</span>: إذا أضفت أو طرحت نفس العدد من كلا الطرفين، يبقى الميزان متزناً!
+          </p>
+          <div class="vocab-row">
+            <span class="vocab-chip">عكس الجمع هو الطرح</span>
+            <span class="vocab-chip">عكس الطرح هو الجمع</span>
+            <span class="vocab-chip">تحقق بالتعويض</span>
+          </div>
+          <div class="example-box">
+            <strong>مثال محلول: حل المعادلة <span class="math-inline">س − 5 = 8</span></strong>
+            <div class="step-line">
+              <span class="step-num">١</span>
+              <span>للتخلص من <bdi dir="ltr">− 5</bdi> بجانب <span class="math-inline">س</span>، نجمع <bdi dir="ltr">5</bdi> للطرفين:</span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٢</span>
+              <span class="math-box">س − 5 + 5 = 8 + 5</span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٣</span>
+              <span class="math-box">س = 13</span>
+              <span>التحقق: <bdi dir="ltr">13 − 5 = 8</bdi> (صحيح)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3-2: BALANCE SCALE -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="subhead">مختبر الميزان الجبري</h3>
+            <span class="stamp stamp-pink">جرّب بنفسك</span>
+          </div>
+          <div class="lab-controls">
+            <div class="field-group" style="flex:1; min-width:190px;">
+              <label class="field-label" for="lab32-eq">اختر معادلة:</label>
+              <select id="lab32-eq" class="riso-select" onchange="initLab32()">
+                <option value="0">س + 4 = 11</option>
+                <option value="1">س − 5 = 8</option>
+                <option value="2">س + 7 = 3</option>
+                <option value="3">س − 6 = −2</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="initLab32()">إعادة تعيين</button>
+          </div>
+
+          <div class="lab-stage">
+            <svg id="lab32-svg" class="svg-stage" viewBox="0 0 420 175" aria-label="ميزان المعادلة التفاعلي"></svg>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); justify-content:center;" id="lab32-buttons"></div>
+          </div>
+          <div class="lab-feedback" id="lab32-feedback">اختر العملية المناسبة لعزل المتغير س في طرف واحد.</div>
+        </div>
+      </div>
+
+      <div class="practice-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">تمارين الدرس ٣-٢</h3>
+          <span class="stamp stamp-outline" id="prog-3-2">0 / 3 صحيح</span>
+        </div>
+        <div class="practice-grid" id="practice-3-2"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- LESSON 3-3 -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="lesson-3-3">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div><span class="stamp">الدرس ٣-٣</span></div>
+          <h2 class="misregister">معادلات الضرب</h2>
+        </div>
+        <span class="stamp stamp-outline" id="badge-3-3">قيد الدراسة</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="ink-block">
+          <h3 class="subhead">الفكرة الأساسية: تفكيك المعامل بالقسمة</h3>
+          <p style="margin-top:var(--space-sm);">
+            العدد المضروب في المتغير يُسمى <strong>المعامل</strong> (في <span class="math-inline">5س</span>، المعامل هو <bdi dir="ltr">5</bdi>). لحل معادلة ضرب مثل <span class="math-inline">5س = 30</span>، نقسم كلا الطرفين على المعامل نفسه.
+          </p>
+          <div class="vocab-row">
+            <span class="vocab-chip">عكس الضرب هو القسمة</span>
+            <span class="vocab-chip">انتبه لإشارة المعامل السالب</span>
+          </div>
+          <div class="example-box">
+            <strong>مثال محلول: حل المعادلة <span class="math-inline"><bdi dir="ltr">−6</bdi>س = 24</span></strong>
+            <div class="step-line">
+              <span class="step-num">١</span>
+              <span>المعامل هنا هو <bdi dir="ltr">−6</bdi>. نقسم الطرفين على <bdi dir="ltr">−6</bdi>:</span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٢</span>
+              <span class="math-box">
+                <span class="frac"><span class="num"><bdi dir="ltr">−6</bdi>س</span><span class="den"><bdi dir="ltr">−6</bdi></span></span>
+                =
+                <span class="frac"><span class="num">24</span><span class="den"><bdi dir="ltr">−6</bdi></span></span>
+              </span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٣</span>
+              <span class="math-box">س = <bdi dir="ltr">−4</bdi></span>
+              <span>موجب ÷ سالب = سالب</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3-3 -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="subhead">مختبر توزيع المجموعات المتساوية</h3>
+            <span class="stamp stamp-yellow">بصري</span>
+          </div>
+          <div class="lab-controls">
+            <div class="field-group" style="flex:1; min-width:200px;">
+              <label class="field-label" for="lab33-eq">اختر معادلة ضرب:</label>
+              <select id="lab33-eq" class="riso-select" onchange="updateLab33(false)">
+                <option value="0">3س = 12</option>
+                <option value="1">4س = 20</option>
+                <option value="2">−5س = 35</option>
+                <option value="3">6س = −42</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="updateLab33(true)">اقسم الطرفين على المعامل</button>
+          </div>
+          <div class="lab-stage" id="lab33-stage"></div>
+          <div class="lab-feedback" id="lab33-feedback">اضغط على «اقسم الطرفين على المعامل» لمشاهدة قيمة كل س.</div>
+        </div>
+      </div>
+
+      <div class="practice-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">تمارين الدرس ٣-٣</h3>
+          <span class="stamp stamp-outline" id="prog-3-3">0 / 3 صحيح</span>
+        </div>
+        <div class="practice-grid" id="practice-3-3"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- LESSON 3-4 -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="lesson-3-4">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div><span class="stamp">الدرس ٣-٤</span></div>
+          <h2 class="misregister">استراتيجية حل المسألة: الحل عكسياً</h2>
+        </div>
+        <span class="stamp stamp-outline" id="badge-3-4">قيد الدراسة</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="ink-block alt-stock">
+          <h3 class="subhead">الفكرة الأساسية: ابدأ من النهاية واعكس العمليات</h3>
+          <p style="margin-top:var(--space-sm);">
+            عندما تُعطى <strong>النتيجة النهائية</strong> وتُطلب <strong>القيمة الابتدائية</strong> بعد سلسلة خطوات، ابدأ من الناتج النهائي وامشِ للخلف مع عكس كل عملية بالترتيب المعاكس!
+          </p>
+          <div class="vocab-row">
+            <span class="vocab-chip">الجمع ↔ الطرح</span>
+            <span class="vocab-chip">الضرب ↔ القسمة</span>
+            <span class="vocab-chip">تحقق بالسير للأمام</span>
+          </div>
+          <div class="example-box">
+            <strong>مثال محلول: ضُرب عدد في ٣ ثم أضيف إليه ٥ فأصبح الناتج ٢٦. ما العدد؟</strong>
+            <div class="step-line">
+              <span class="step-num">١</span>
+              <span>المسار الأمامي: عدد مجهول ← (× ٣) ← (+ ٥) ← ٢٦</span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٢</span>
+              <span>نعكس من النهاية: <bdi dir="ltr">26 − 5 = 21</bdi></span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٣</span>
+              <span>ثم نعكس الضرب: <bdi dir="ltr">21 ÷ 3 = 7</bdi> ← العدد هو <span class="highlight-mark">7</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3-4 -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="subhead">آلة الحل العكسي التفاعلية</h3>
+            <span class="stamp stamp-pink">خطوة بخطوة</span>
+          </div>
+          <div class="lab-controls">
+            <div class="field-group" style="flex:1; min-width:210px;">
+              <label class="field-label" for="lab34-prob">اختر مسألة للتجربة:</label>
+              <select id="lab34-prob" class="riso-select" onchange="initLab34()">
+                <option value="0">عدد × 3 ثم + 5 = 26</option>
+                <option value="1">عدد ÷ 2 ثم − 4 = 8</option>
+                <option value="2">مصروف − 12 ثم × 2 = 30</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="stepLab34()">نفّذ الخطوة العكسية التالية</button>
+            <button type="button" class="btn btn-ghost" onclick="initLab34()">إعادة</button>
+          </div>
+          <div class="lab-stage" id="lab34-stage"></div>
+          <div class="lab-feedback" id="lab34-feedback">ابدأ من الناتج النهائي على اليسار وامشِ عكسياً لاكتشاف البداية.</div>
+        </div>
+      </div>
+
+      <div class="practice-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">تمارين الدرس ٣-٤</h3>
+          <span class="stamp stamp-outline" id="prog-3-4">0 / 3 صحيح</span>
+        </div>
+        <div class="practice-grid" id="practice-3-4"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- LESSON 3-5 -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="lesson-3-5">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div><span class="stamp">الدرس ٣-٥</span></div>
+          <h2 class="misregister">المعادلات ذات الخطوتين</h2>
+        </div>
+        <span class="stamp stamp-outline" id="badge-3-5">قيد الدراسة</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="ink-block">
+          <h3 class="subhead">الفكرة الأساسية: عمليتان، خطوتان مرتبتان</h3>
+          <p style="margin-top:var(--space-sm);">
+            المعادلة ذات الخطوتين تحتوي على عمليتين (مثل الضرب والجمع في <span class="math-inline">3س + 1 = 7</span>). القاعدة الذهبية: <span class="highlight-mark">تخلّص من الجمع أو الطرح أولاً</span>، ثم تخلّص من الضرب أو القسمة!
+          </p>
+          <div class="example-box">
+            <strong>مثال محلول: حل المعادلة <span class="math-inline">4س − 2 = 10</span></strong>
+            <div class="step-line">
+              <span class="step-num">١</span>
+              <span>الخطوة ١ (نجمع ٢ للطرفين): <span class="math-box">4س − 2 + 2 = 10 + 2</span> ← <span class="math-box">4س = 12</span></span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٢</span>
+              <span>الخطوة ٢ (نقسم الطرفين على ٤): <span class="math-box">س = 3</span></span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٣</span>
+              <span>التحقق: <bdi dir="ltr">4(3) − 2 = 12 − 2 = 10</bdi></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3-5 -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="subhead">مختبر ترتيب الخطوتين</h3>
+            <span class="stamp stamp-yellow">اكتشف الترتيب</span>
+          </div>
+          <div class="lab-controls">
+            <div class="field-group" style="flex:1; min-width:190px;">
+              <label class="field-label" for="lab35-eq">اختر معادلة ذات خطوتين:</label>
+              <select id="lab35-eq" class="riso-select" onchange="initLab35()">
+                <option value="0">3س + 4 = 19</option>
+                <option value="1">2س − 7 = 9</option>
+                <option value="2">−2س + 6 = 14</option>
+                <option value="3">5س − 3 = −18</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="initLab35()">إعادة</button>
+          </div>
+          <div class="lab-stage">
+            <div style="text-align:center;" id="lab35-display"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); justify-content:center;" id="lab35-actions"></div>
+          </div>
+          <div class="lab-feedback" id="lab35-feedback">اختر الخطوة الأولى الصحيحة لحل المعادلة.</div>
+        </div>
+      </div>
+
+      <div class="practice-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">تمارين الدرس ٣-٥</h3>
+          <span class="stamp stamp-outline" id="prog-3-5">0 / 3 صحيح</span>
+        </div>
+        <div class="practice-grid" id="practice-3-5"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- LESSON 3-6 -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="lesson-3-6">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div><span class="stamp">الدرس ٣-٦</span></div>
+          <h2 class="misregister">القياس: المحيط والمساحة</h2>
+        </div>
+        <span class="stamp stamp-outline" id="badge-3-6">قيد الدراسة</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="ink-block alt-stock">
+          <h3 class="subhead">الفكرة الأساسية: قوانين المستطيل كمعادلات</h3>
+          <p style="margin-top:var(--space-sm);">
+            <strong>المحيط (<span class="math-inline">مح</span>)</strong> هو المسافة حول الشكل من الخارج: <span class="math-inline">مح = 2ل + 2ض</span>. أما <strong>المساحة (<span class="math-inline">م</span>)</strong> فهي عدد الوحدات المربعة داخل الشكل: <span class="math-inline">م = ل × ض</span>.
+          </p>
+          <div class="example-box">
+            <strong>مثال محلول: مستطيل محيطه ٣٠ سم وطوله ٩ سم، أوجد عرضه <span class="math-inline">ض</span></strong>
+            <div class="step-line">
+              <span class="step-num">١</span>
+              <span>نعوّض في القانون: <span class="math-box">30 = 2(9) + 2ض</span> ← <span class="math-box">30 = 18 + 2ض</span></span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٢</span>
+              <span>نطرح ١٨ من الطرفين: <span class="math-box">12 = 2ض</span></span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٣</span>
+              <span>نقسم على ٢: <span class="math-box">ض = 6 سم</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3-6 -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="subhead">مستكشف المحيط والمساحة الهندسي</h3>
+            <span class="stamp stamp-pink">رسم حي</span>
+          </div>
+          <div class="lab-controls">
+            <div class="field-group" style="flex:1; min-width:130px;">
+              <label class="field-label" for="lab36-l">الطول (ل): <span id="lab36-l-val">7</span> سم</label>
+              <input type="range" id="lab36-l" class="riso-range" min="2" max="12" value="7" oninput="updateLab36()">
+            </div>
+            <div class="field-group" style="flex:1; min-width:130px;">
+              <label class="field-label" for="lab36-w">العرض (ض): <span id="lab36-w-val">4</span> سم</label>
+              <input type="range" id="lab36-w" class="riso-range" min="2" max="8" value="4" oninput="updateLab36()">
+            </div>
+          </div>
+          <div class="lab-stage">
+            <svg id="lab36-svg" class="svg-stage" viewBox="0 0 400 210" aria-label="مستطيل تفاعلي للمحيط والمساحة"></svg>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-sm);">
+              <div class="lab-feedback" id="lab36-perim"></div>
+              <div class="lab-feedback" id="lab36-area"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">تمارين الدرس ٣-٦</h3>
+          <span class="stamp stamp-outline" id="prog-3-6">0 / 3 صحيح</span>
+        </div>
+        <div class="practice-grid" id="practice-3-6"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- LESSON 3-7 -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="lesson-3-7">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div><span class="stamp">الدرس ٣-٧</span></div>
+          <h2 class="misregister">التمثيل البياني للدوال</h2>
+        </div>
+        <span class="stamp stamp-outline" id="badge-3-7">قيد الدراسة</span>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="ink-block">
+          <h3 class="subhead">الفكرة الأساسية: من جدول الدالة إلى خط مستقيم</h3>
+          <p style="margin-top:var(--space-sm);">
+            تُسمى المعادلة التي تُمثَّل حلولها بيانياً بخط مستقيم <strong>معادلة خطية</strong> (مثل <span class="math-inline">ص = 2س + 1</span>). لتمثيلها: نختار قيماً للمدخلات <span class="math-inline">س</span> في جدول الدالة، نحسب <span class="math-inline">ص</span>، نكتب الأزواج المرتبة <span class="math-inline">(س، ص)</span>، ثم نعينها في المستوى الإحداثي ونصل بينها بخط مستقيم.
+          </p>
+          <div class="example-box">
+            <strong>تذكّر طريقة التعيين في المستوى الإحداثي:</strong>
+            <div class="step-line">
+              <span class="step-num">١</span>
+              <span>الإحداثي الأول <span class="math-inline">س</span>: نتحرك أفقياً (يميناً للموجب، يساراً للسالب).</span>
+            </div>
+            <div class="step-line">
+              <span class="step-num">٢</span>
+              <span>الإحداثي الثاني <span class="math-inline">ص</span>: نتحرك رأسياً (للأعلى للموجب، للأسفل للسالب).</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 3-7 -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="subhead">راسم الدوال الخطية وجدول الدالة</h3>
+            <span class="stamp stamp-yellow">مباشر</span>
+          </div>
+          <div class="lab-controls">
+            <div class="field-group" style="flex:1; min-width:130px;">
+              <label class="field-label" for="lab37-m">الميل (أ) في ص = أ س + ب: <span id="lab37-m-val">1</span></label>
+              <input type="range" id="lab37-m" class="riso-range" min="-2" max="2" step="1" value="1" oninput="updateLab37()">
+            </div>
+            <div class="field-group" style="flex:1; min-width:130px;">
+              <label class="field-label" for="lab37-b">العدد الثابت (ب): <span id="lab37-b-val">1</span></label>
+              <input type="range" id="lab37-b" class="riso-range" min="-3" max="3" step="1" value="1" oninput="updateLab37()">
+            </div>
+          </div>
+          <div class="lab-stage">
+            <div style="text-align:center;">
+              <span class="math-box" id="lab37-formula">ص = س + 1</span>
+            </div>
+            <div style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr); gap:var(--space-md); align-items:start;">
+              <table class="riso-table" aria-label="جدول الدالة">
+                <thead>
+                  <tr><th>س</th><th>ص</th><th>(س، ص)</th></tr>
+                </thead>
+                <tbody id="lab37-tbody"></tbody>
+              </table>
+              <svg id="lab37-svg" class="svg-stage" viewBox="0 0 260 260" aria-label="المستوى الإحداثي للدالة الخطية"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">تمارين الدرس ٣-٧</h3>
+          <span class="stamp stamp-outline" id="prog-3-7">0 / 3 صحيح</span>
+        </div>
+        <div class="practice-grid" id="practice-3-7"></div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER TESTS SECTION -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="chapter-tests">
+      <div class="section-banner">
+        <div>
+          <span class="stamp stamp-pink">القسم الثاني</span>
+          <h2 class="misregister" style="margin-top:var(--space-xs);">اختبارات الفصل الثالث</h2>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          ثلاثة اختبارات متكاملة تحاكي أسئلة الكتاب المدرسي مع التصحيح الفوري والشرح الكامل.
+        </p>
+      </div>
+
+      <div class="ink-block blue-shadow" style="display:grid; gap:var(--space-lg);">
+        <div class="test-tabs" role="tablist" aria-label="اختر نوع الاختبار">
+          <button type="button" class="tab-btn is-active" id="tab-mid" onclick="switchChapterTest('mid')">
+            اختبار منتصف الفصل (٣-١ إلى ٣-٤)
+          </button>
+          <button type="button" class="tab-btn" id="tab-chap" onclick="switchChapterTest('chap')">
+            اختبار الفصل الثالث (٣-١ إلى ٣-٧)
+          </button>
+          <button type="button" class="tab-btn" id="tab-cum" onclick="switchChapterTest('cum')">
+            الاختبار التراكمي
+          </button>
+        </div>
+
+        <div id="chapter-test-meta" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="stamp stamp-yellow" id="ct-desc">يغطي الدروس من ٣-١ إلى ٣-٤ • ٨ أسئلة</span>
+          <span class="stamp stamp-outline" id="ct-progress">أجبت على 0 من 8</span>
+        </div>
+
+        <div class="exam-question-list" id="ct-questions"></div>
+
+        <div class="exam-footer">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="gradeChapterTest()">
+              <i data-lucide="check-circle-2" aria-hidden="true"></i>
+              <span>تصحيح الاختبار وعرض النتيجة</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="resetChapterTest()">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>إعادة المحاولة</span>
+            </button>
+          </div>
+          <span id="ct-msg" style="font-weight:700; color:var(--tertiary);"></span>
+        </div>
+
+        <div class="result-banner" id="ct-result">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <span class="stamp" id="ct-badge">النتيجة</span>
+              <h3 class="subhead" id="ct-score-title" style="margin-top:var(--space-xs);"></h3>
+            </div>
+            <span class="kpi-value" id="ct-score-pct"></span>
+          </div>
+          <p id="ct-score-advice" style="margin:0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- =================================================================== -->
+    <!-- FINAL COMPREHENSIVE READINESS EXAM -->
+    <!-- =================================================================== -->
+    <section class="lesson-section" id="final-exam">
+      <div class="section-banner">
+        <div>
+          <span class="stamp">القسم الثالث</span>
+          <h2 class="misregister" style="margin-top:var(--space-xs);">الاختبار النهائي الشامل لقياس الجاهزية</h2>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          ١٤ سؤالاً (سؤالان عن كل درس من ٣-١ إلى ٣-٧) لتحديد جاهزيتك بدقة وبناء خطة المراجعة.
+        </p>
+      </div>
+
+      <div class="ink-block" style="display:grid; gap:var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); border-bottom:2px solid var(--outline); padding-bottom:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <span class="stamp stamp-yellow" id="fe-timer-badge">المؤقت: 20:00</span>
+            <button type="button" class="btn btn-ghost" id="fe-timer-btn" onclick="toggleFinalTimer()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>بدء المؤقت الاختياري</span>
+            </button>
+          </div>
+          <span class="stamp stamp-outline" id="fe-progress">0 / 14 مجاب</span>
+        </div>
+
+        <div>
+          <div class="field-label" style="margin-bottom:var(--space-xs);">التنقل السريع بين أسئلة الاختبار النهائي:</div>
+          <div class="final-nav-strip" id="fe-nav-strip"></div>
+        </div>
+
+        <div class="exam-question-list" id="fe-questions"></div>
+
+        <div class="exam-footer">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-blue" onclick="gradeFinalExam()">
+              <i data-lucide="award" aria-hidden="true"></i>
+              <span>إنهاء الاختبار وحساب الجاهزية</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="resetFinalExam()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>بدء اختبار جديد</span>
+            </button>
+          </div>
+          <span id="fe-msg" style="font-weight:700; color:var(--tertiary);"></span>
+        </div>
+
+        <!-- READINESS ANALYTICS -->
+        <div class="result-banner" id="fe-result">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); border-bottom:2px solid var(--outline); padding-bottom:var(--space-md);">
+            <div>
+              <span class="stamp stamp-pink" id="fe-verdict-stamp">تقرير الجاهزية</span>
+              <h3 class="subhead" id="fe-verdict-title" style="margin-top:var(--space-xs);"></h3>
+            </div>
+            <div class="kpi-value" id="fe-final-pct">0%</div>
+          </div>
+
+          <div class="readiness-grid">
+            <div class="chart-box">
+              <div style="font-weight:700; margin-bottom:var(--space-sm);">نسبة الإتقان حسب كل درس (%)</div>
+              <div style="position:relative; height:280px; min-height:280px;">
+                <canvas id="readiness-chart"></canvas>
+              </div>
+            </div>
+            <div class="ink-block alt-stock" style="box-shadow:var(--offset-sm);">
+              <h4 class="subhead">توصيات المراجعة المخصصة لك</h4>
+              <div id="fe-recommendations" style="margin-top:var(--space-sm); display:grid; gap:var(--space-sm);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>دليل الجبر التفاعلي — الفصل الثالث: المعادلات الخطية والدوال (الصف الأول المتوسط).</span>
+      <span>مصمم بأسلوب تعليمي مفتوح المصدر لتعزيز الفهم الذاتي والاستعداد الكامل للاختبارات.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       DATA BANK — ALL CONTENT IN TEMPLATE LITERALS
+       ===================================================================== */
+    const LESSON_META = [
+      { id: `3-1`, title: `٣-١ كتابة العبارات الجبرية والمعادلات`, short: `٣-١ العبارات` },
+      { id: `3-2`, title: `٣-٢ معادلات الجمع والطرح`, short: `٣-٢ الجمع والطرح` },
+      { id: `3-3`, title: `٣-٣ معادلات الضرب`, short: `٣-٣ الضرب` },
+      { id: `3-4`, title: `٣-٤ استراتيجية الحل عكسياً`, short: `٣-٤ الحل عكسياً` },
+      { id: `3-5`, title: `٣-٥ المعادلات ذات الخطوتين`, short: `٣-٥ ذات الخطوتين` },
+      { id: `3-6`, title: `٣-٦ القياس: المحيط والمساحة`, short: `٣-٦ المحيط والمساحة` },
+      { id: `3-7`, title: `٣-٧ التمثيل البياني للدوال`, short: `٣-٧ تمثيل الدوال` }
+    ];
+
+    const LESSON_PRACTICE = {
+      '3-1': [
+        {
+          id: `p31-1`,
+          q: `ما المعادلة التي تمثل: «أقل من عدد بـ ٧ يساوي ١٥»؟`,
+          opts: [`س − 7 = 15`, `7 − س = 15`, `س + 7 = 15`, `7س = 15`],
+          ans: 0,
+          exp: `عبارة «أقل من عدد بـ ٧» تعني نبدأ بالعدد المجهول س ثم نطرح ٧، فتكون المعادلة س − 7 = 15.`
+        },
+        {
+          id: `p31-2`,
+          q: `اكتب العبارة الجبرية لـ: «ضعف عدد مضافاً إليه ٣».`,
+          opts: [`س + 3`, `2س + 3`, `3س + 2`, `2(س + 3)`],
+          ans: 1,
+          exp: `«ضعف عدد» يعني 2س، و«مضافاً إليه ٣» يعني + 3، فتصبح العبارة 2س + 3.`
+        },
+        {
+          id: `p31-3`,
+          q: `مع عمر مبلغ س ريالاً، اشترى هدية بـ ١٢ ريالاً فبقي معه ٢٨ ريالاً. أي معادلة تمثل الموقف؟`,
+          opts: [`س + 12 = 28`, `12 − س = 28`, `س − 12 = 28`, `12س = 28`],
+          ans: 2,
+          exp: `المبلغ الأصلي س ناقص ثمن الهدية 12 يساوي الباقي 28: س − 12 = 28.`
+        }
+      ],
+      '3-2': [
+        {
+          id: `p32-1`,
+          q: `حل المعادلة: س + 9 = 14`,
+          opts: [`س = 23`, `س = 5`, `س = 6`, `س = −5`],
+          ans: 1,
+          exp: `نطرح 9 من الطرفين: س = 14 − 9 = 5.`
+        },
+        {
+          id: `p32-2`,
+          q: `حل المعادلة: ص − 6 = 11`,
+          opts: [`ص = 5`, `ص = −5`, `ص = 17`, `ص = 16`],
+          ans: 2,
+          exp: `نجمع 6 إلى الطرفين: ص = 11 + 6 = 17.`
+        },
+        {
+          id: `p32-3`,
+          q: `ما قيمة ن التي تجعل المعادلة ن + 8 = 3 صحيحة؟`,
+          opts: [`ن = 11`, `ن = 5`, `ن = −11`, `ن = −5`],
+          ans: 3,
+          exp: `نطرح 8 من الطرفين: ن = 3 − 8 = −5.`
+        }
+      ],
+      '3-3': [
+        {
+          id: `p33-1`,
+          q: `حل المعادلة: 6س = 42`,
+          opts: [`س = 7`, `س = 8`, `س = 36`, `س = 6`],
+          ans: 0,
+          exp: `نقسم الطرفين على 6: س = 42 ÷ 6 = 7.`
+        },
+        {
+          id: `p33-2`,
+          q: `حل المعادلة: −5ك = 35`,
+          opts: [`ك = 7`, `ك = −7`, `ك = 30`, `ك = −30`],
+          ans: 1,
+          exp: `نقسم الطرفين على −5: ك = 35 ÷ (−5) = −7.`
+        },
+        {
+          id: `p33-3`,
+          q: `تقطع سيارة ٩٠ كلم في الساعة. كم ساعة (ن) تحتاج لقطع ٤٥٠ كلم؟`,
+          opts: [`4 ساعات`, `6 ساعات`, `5 ساعات`, `45 ساعة`],
+          ans: 2,
+          exp: `المعادلة 90ن = 450، بقسمة الطرفين على 90 يكون ن = 5 ساعات.`
+        }
+      ],
+      '3-4': [
+        {
+          id: `p34-1`,
+          q: `فكّر فيصل في عدد، ضربه في ٢ ثم أضاف ٥ فكان الناتج ١٩. ما العدد؟`,
+          opts: [`12`, `7`, `14`, `6`],
+          ans: 1,
+          exp: `نحل عكسياً: 19 − 5 = 14، ثم 14 ÷ 2 = 7.`
+        },
+        {
+          id: `p34-2`,
+          q: `أنفق خالد نصف ما معه على كتاب، ثم اشترى قلماً بـ ٤ ريالات فبقي معه ٨ ريالات. كم كان معه؟`,
+          opts: [`16 ريالاً`, `12 ريالاً`, `24 ريالاً`, `20 ريالاً`],
+          ans: 2,
+          exp: `نبدأ من النهاية: 8 + 4 = 12، ثم نعكس القسمة على ٢ بالضرب: 12 × 2 = 24 ريالاً.`
+        },
+        {
+          id: `p34-3`,
+          q: `وصلت الحافلة الساعة ٨:١٥ صباحاً بعد رحلة استغرقت ٤٥ دقيقة وتوقف ١٠ دقائق. متى انطلقت؟`,
+          opts: [`٧:١٠ صباحاً`, `٧:٢٠ صباحاً`, `٧:٣٠ صباحاً`, `٧:٤٠ صباحاً`],
+          ans: 1,
+          exp: `نرجع للخلف ١٠ دقائق (٨:٠٥)، ثم نرجع ٤٥ دقيقة فتصبح ٧:٢٠ صباحاً.`
+        }
+      ],
+      '3-5': [
+        {
+          id: `p35-1`,
+          q: `حل المعادلة: 3س + 4 = 19`,
+          opts: [`س = 5`, `س = 7`, `س = 15`, `س = 3`],
+          ans: 0,
+          exp: `أولاً نطرح 4: 3س = 15، ثم نقسم على 3: س = 5.`
+        },
+        {
+          id: `p35-2`,
+          q: `حل المعادلة: 2ص − 7 = 9`,
+          opts: [`ص = 1`, `ص = 8`, `ص = 16`, `ص = 4`],
+          ans: 1,
+          exp: `أولاً نجمع 7: 2ص = 16، ثم نقسم على 2: ص = 8.`
+        },
+        {
+          id: `p35-3`,
+          q: `حل المعادلة: −4ن + 3 = 15`,
+          opts: [`ن = 3`, `ن = −4.5`, `ن = −3`, `ن = −12`],
+          ans: 2,
+          exp: `نطرح 3 من الطرفين: −4ن = 12، ثم نقسم على −4: ن = −3.`
+        }
+      ],
+      '3-6': [
+        {
+          id: `p36-1`,
+          q: `مستطيل طوله ٩ سم وعرضه ٤ سم، ما محيطه؟`,
+          opts: [`13 سم`, `36 سم`, `26 سم`, `22 سم`],
+          ans: 2,
+          exp: `مح = 2ل + 2ض = 2(9) + 2(4) = 18 + 8 = 26 سم.`
+        },
+        {
+          id: `p36-2`,
+          q: `مستطيل مساحته ٥٦ سم² وطوله ٨ سم، فما عرضه؟`,
+          opts: [`7 سم`, `6 سم`, `8 سم`, `20 سم`],
+          ans: 0,
+          exp: `م = ل × ض ← 56 = 8 × ض، نقسم على 8 فنجد ض = 7 سم.`
+        },
+        {
+          id: `p36-3`,
+          q: `مستطيل محيطه ٣٠ م وعرضه ٥ م، فما طوله؟`,
+          opts: [`6 م`, `10 م`, `15 م`, `20 م`],
+          ans: 1,
+          exp: `30 = 2ل + 2(5) ← 30 = 2ل + 10 ← 20 = 2ل ← ل = 10 م.`
+        }
+      ],
+      '3-7': [
+        {
+          id: `p37-1`,
+          q: `في الدالة ص = 2س + 1، ما قيمة ص عندما س = 3؟`,
+          opts: [`6`, `7`, `5`, `8`],
+          ans: 1,
+          exp: `نعوّض عن س = 3: ص = 2(3) + 1 = 6 + 1 = 7.`
+        },
+        {
+          id: `p37-2`,
+          q: `أي زوج مرتب يقع على التمثيل البياني للدالة ص = س − 4؟`,
+          opts: [`(2، 2)`, `(5، 1)`, `(4، 8)`, `(1، 5)`],
+          ans: 1,
+          exp: `عند التعويض بـ س = 5 نجد ص = 5 − 4 = 1، فالزوج (5، 1) يحقق الدالة.`
+        },
+        {
+          id: `p37-3`,
+          q: `الأزواج المرتبة (1، 3)، (2، 6)، (3، 9) تمثل الدالة:`,
+          opts: [`ص = س + 2`, `ص = س + 3`, `ص = 3س`, `ص = 2س + 1`],
+          ans: 2,
+          exp: `في كل زوج مرتب نجد أن قيمة ص تساوي ٣ أمثال قيمة س، أي ص = 3س.`
+        }
+      ]
+    };
+
+    const CHAPTER_TESTS = {
+      mid: {
+        desc: `اختبار منتصف الفصل (يغطي الدروس ٣-١ إلى ٣-٤) • ٨ أسئلة`,
+        questions: [
+          {
+            id: `m1`,
+            q: `العبارة الجبرية لـ «مجموع عدد و١١» هي:`,
+            opts: [`س + 11`, `11س`, `س − 11`, `س ÷ 11`],
+            ans: 0,
+            exp: `«مجموع» يدل على الجمع، فتكون العبارة س + 11.`
+          },
+          {
+            id: `m2`,
+            q: `المعادلة التي تمثل «ثلاثة أمثال عمر خالد يساوي ٣٩» هي:`,
+            opts: [`ع + 3 = 39`, `3ع = 39`, `ع ÷ 3 = 39`, `ع − 3 = 39`],
+            ans: 1,
+            exp: `ثلاثة أمثال تعني الضرب في 3، فتصبح 3ع = 39.`
+          },
+          {
+            id: `m3`,
+            q: `حل المعادلة: م + 13 = 20`,
+            opts: [`م = 33`, `م = 7`, `م = −7`, `م = 6`],
+            ans: 1,
+            exp: `نطرح 13 من الطرفين: م = 20 − 13 = 7.`
+          },
+          {
+            id: `m4`,
+            q: `حل المعادلة: س − 9 = −2`,
+            opts: [`س = −11`, `س = 11`, `س = 7`, `س = −7`],
+            ans: 2,
+            exp: `نجمع 9 للطرفين: س = −2 + 9 = 7.`
+          },
+          {
+            id: `m5`,
+            q: `حل المعادلة: 8ص = 56`,
+            opts: [`ص = 6`, `ص = 7`, `ص = 8`, `ص = 48`],
+            ans: 1,
+            exp: `نقسم الطرفين على 8: ص = 56 ÷ 8 = 7.`
+          },
+          {
+            id: `m6`,
+            q: `إذا كانت −4ل = −32، فما قيمة ل؟`,
+            opts: [`8`, `−8`, `28`, `−28`],
+            ans: 0,
+            exp: `نقسم الطرفين على −4، وسالب ÷ سالب = موجب، إذن ل = 8.`
+          },
+          {
+            id: `m7`,
+            q: `قسمت سارة عدداً على ٣ ثم طرحت ٢ فحصلت على ٤. ما العدد؟`,
+            opts: [`6`, `18`, `12`, `2`],
+            ans: 1,
+            exp: `بالحل العكسي: 4 + 2 = 6، ثم 6 × 3 = 18.`
+          },
+          {
+            id: `m8`,
+            q: `تتقاضى مكتبة ٥ ريالات مقابل طباعة كل صفحة. كم صفحة طُبعت إذا كانت الفاتورة ٤٥ ريالاً؟`,
+            opts: [`8 صفحات`, `9 صفحات`, `10 صفحات`, `40 صفحة`],
+            ans: 1,
+            exp: `5س = 45، وبقسمة الطرفين على 5 نجد س = 9 صفحات.`
+          }
+        ]
+      },
+      chap: {
+        desc: `اختبار الفصل الثالث الشامل (الدروس ٣-١ إلى ٣-٧) • ١٠ أسئلة`,
+        questions: [
+          {
+            id: `c1`,
+            q: `«أقل من مثلي عدد بمقدار ٤ يساوي ١٢» تُكتب كمعادلة:`,
+            opts: [`2س − 4 = 12`, `4 − 2س = 12`, `2(س − 4) = 12`, `س − 4 = 12`],
+            ans: 0,
+            exp: `مثلا عدد هي 2س، وأقل منه بـ 4 تعني 2س − 4 = 12.`
+          },
+          {
+            id: `c2`,
+            q: `ما حل المعادلة: 15 = ف + 6؟`,
+            opts: [`ف = 21`, `ف = 9`, `ف = −9`, `ف = 10`],
+            ans: 1,
+            exp: `نطرح 6 من الطرفين: 15 − 6 = ف ← ف = 9.`
+          },
+          {
+            id: `c3`,
+            q: `حل المعادلة: −7س = 63`,
+            opts: [`س = 9`, `س = −9`, `س = 56`, `س = −56`],
+            ans: 1,
+            exp: `نقسم على −7: س = 63 ÷ (−7) = −9.`
+          },
+          {
+            id: `c4`,
+            q: `مع أحمد مبلغ من المال، تضاعف المبلغ ثم أُضيف إليه ١٠ ريالات فأصبح ٥٠ ريالاً. كم كان معه؟`,
+            opts: [`30 ريالاً`, `20 ريالاً`, `40 ريالاً`, `15 ريالاً`],
+            ans: 1,
+            exp: `عكسياً: 50 − 10 = 40، ثم 40 ÷ 2 = 20 ريالاً.`
+          },
+          {
+            id: `c5`,
+            q: `حل المعادلة ذات الخطوتين: 5س + 3 = 28`,
+            opts: [`س = 5`, `س = 6`, `س = 25`, `س = 4`],
+            ans: 0,
+            exp: `نطرح 3: 5س = 25، ثم نقسم على 5: س = 5.`
+          },
+          {
+            id: `c6`,
+            q: `حل المعادلة: 3 − 2س = 11`,
+            opts: [`س = 4`, `س = −4`, `س = 7`, `س = −7`],
+            ans: 1,
+            exp: `نطرح 3 من الطرفين: −2س = 8، ثم نقسم على −2: س = −4.`
+          },
+          {
+            id: `c7`,
+            q: `حديقة مستطيلة محيطها ٤٤ م وعرضها ٨ م. ما طولها؟`,
+            opts: [`14 م`, `18 م`, `36 م`, `11 م`],
+            ans: 0,
+            exp: `44 = 2ل + 2(8) ← 44 = 2ل + 16 ← 28 = 2ل ← ل = 14 م.`
+          },
+          {
+            id: `c8`,
+            q: `غرفة مساحتها ٧٢ م² وطولها ٩ م. ما محيطها؟`,
+            opts: [`34 م`, `17 م`, `8 م`, `32 م`],
+            ans: 0,
+            exp: `أولاً نجد العرض ض = 72 ÷ 9 = 8 م، ثم المحيط = 2(9) + 2(8) = 18 + 16 = 34 م.`
+          },
+          {
+            id: `c9`,
+            q: `أي نقطة تقع على المستقيم الممثل للدالة ص = 3س − 2؟`,
+            opts: [`(2، 4)`, `(2، 8)`, `(1، 3)`, `(0، 2)`],
+            ans: 0,
+            exp: `عند س = 2: ص = 3(2) − 2 = 6 − 2 = 4، إذن (2، 4) تحقق الدالة.`
+          },
+          {
+            id: `c10`,
+            q: `في جدول الدالة ص = −س + 5، إذا كانت س = −3 فما قيمة ص؟`,
+            opts: [`2`, `8`, `−8`, `−2`],
+            ans: 1,
+            exp: `ص = −(−3) + 5 = 3 + 5 = 8.`
+          }
+        ]
+      },
+      cum: {
+        desc: `الاختبار التراكمي (الفصل الثالث + مهارات الفصول السابقة) • ٨ أسئلة`,
+        questions: [
+          {
+            id: `cu1`,
+            q: `احسب قيمة العبارة: 3 × (4 + 2) − 5`,
+            opts: [`13`, `18`, `9`, `21`],
+            ans: 0,
+            exp: `نبدأ بالأقواس: 4 + 2 = 6، ثم الضرب 3 × 6 = 18، ثم الطرح 18 − 5 = 13.`
+          },
+          {
+            id: `cu2`,
+            q: `ما قيمة: −12 + 7 − (−4)؟`,
+            opts: [`−1`, `−9`, `−15`, `1`],
+            ans: 0,
+            exp: `−12 + 7 = −5، وطرح السالب يصبح جمعاً: −5 + 4 = −1.`
+          },
+          {
+            id: `cu3`,
+            q: `إذا كانت س = −4، ص = 3، فما قيمة 2س + ص²؟`,
+            opts: [`1`, `−2`, `17`, `−17`],
+            ans: 0,
+            exp: `2(−4) + 3² = −8 + 9 = 1.`
+          },
+          {
+            id: `cu4`,
+            q: `في أي ربع تقع النقطة (−3، 5) في المستوى الإحداثي؟`,
+            opts: [`الربع الأول`, `الربع الثاني`, `الربع الثالث`, `الربع الرابع`],
+            ans: 1,
+            exp: `س سالب (يسار) و ص موجب (أعلى)، إذن تقع في الربع الثاني.`
+          },
+          {
+            id: `cu5`,
+            q: `حل المعادلة: 6 + 3س = −9`,
+            opts: [`س = −5`, `س = 5`, `س = −1`, `س = 1`],
+            ans: 0,
+            exp: `نطرح 6: 3س = −15، نقسم على 3: س = −5.`
+          },
+          {
+            id: `cu6`,
+            q: `مربع محيطه ٣٦ سم. ما مساحته؟`,
+            opts: [`81 سم²`, `9 سم²`, `36 سم²`, `72 سم²`],
+            ans: 0,
+            exp: `طول الضلع = 36 ÷ 4 = 9 سم، فالمساحة = 9 × 9 = 81 سم².`
+          },
+          {
+            id: `cu7`,
+            q: `العبارة: 5(س + 2) تكافئ باستعمال خاصية التوزيع:`,
+            opts: [`5س + 2`, `5س + 10`, `5س + 7`, `10س`],
+            ans: 1,
+            exp: `نضرب 5 في كل حد داخل القوس: 5×س + 5×2 = 5س + 10.`
+          },
+          {
+            id: `cu8`,
+            q: `تزداد قيمة ص بمقدار ٤ كلما زادت س بمقدار ١، وعند س = 0 كانت ص = 2. ما معادلة الدالة؟`,
+            opts: [`ص = 2س + 4`, `ص = 4س + 2`, `ص = س + 4`, `ص = 4س`],
+            ans: 1,
+            exp: `معدل التغير 4 يضرب في س، والبدء عند 2 يضاف كثابت: ص = 4س + 2.`
+          }
+        ]
+      }
+    };
+
+    const FINAL_EXAM_QUESTIONS = [
+      { id: `fe1`, lesson: `3-1`, q: `١) العبارة الجبرية لـ «ناتج قسمة عدد على ٦ مضافاً إليه ٢» هي:`, opts: [`6س + 2`, `س ÷ 6 + 2`, `س ÷ (6 + 2)`, `6 ÷ س + 2`], ans: 1, exp: `الدرس ٣-١: قسمة س على 6 ثم جمع 2 تكتب س ÷ 6 + 2.` },
+      { id: `fe2`, lesson: `3-1`, q: `٢) المعادلة التي تمثل «الفرق بين عدد و٩ يساوي ١٤» هي:`, opts: [`س − 9 = 14`, `9 + س = 14`, `9س = 14`, `س ÷ 9 = 14`], ans: 0, exp: `الدرس ٣-١: الفرق بين عدد و9 يساوي 14 يكتب س − 9 = 14.` },
+
+      { id: `fe3`, lesson: `3-2`, q: `٣) حل المعادلة: س + 17 = 12`, opts: [`س = 29`, `س = 5`, `س = −5`, `س = −29`], ans: 2, exp: `الدرس ٣-٢: نطرح 17 من الطرفين: س = 12 − 17 = −5.` },
+      { id: `fe4`, lesson: `3-2`, q: `٤) حل المعادلة: ن − 8 = −3`, opts: [`ن = 5`, `ن = −11`, `ن = 11`, `ن = −5`], ans: 0, exp: `الدرس ٣-٢: نجمع 8 للطرفين: ن = −3 + 8 = 5.` },
+
+      { id: `fe5`, lesson: `3-3`, q: `٥) حل المعادلة: −9س = 72`, opts: [`س = 8`, `س = −8`, `س = 63`, `س = −63`], ans: 1, exp: `الدرس ٣-٣: نقسم الطرفين على −9 فنجد س = −8.` },
+      { id: `fe6`, lesson: `3-3`, q: `٦) اشترى طارق ٤ دفاتر متساوية الثمن ودفع ٢٨ ريالاً. ما ثمن الدفتر الواحد؟`, opts: [`6 ريالات`, `7 ريالات`, `8 ريالات`, `24 ريالاً`], ans: 1, exp: `الدرس ٣-٣: 4س = 28 ← بقسمة الطرفين على 4 يكون س = 7 ريالات.` },
+
+      { id: `fe7`, lesson: `3-4`, q: `٧) طُرح ٦ من عدد ثم ضُرب الناتج في ٢ فأصبح ١٨. ما العدد الأصلي؟`, opts: [`15`, `9`, `12`, `3`], ans: 0, exp: `الدرس ٣-٤: عكسياً 18 ÷ 2 = 9، ثم 9 + 6 = 15.` },
+      { id: `fe8`, lesson: `3-4`, q: `٨) باع تاجر نصف ما لديه من الصناديق ثم باع ٣ صناديق فبقي ٥ صناديق. كم كان لديه؟`, opts: [`16 صندوقاً`, `13 صندوقاً`, `8 صناديق`, `10 صناديق`], ans: 0, exp: `الدرس ٣-٤: 5 + 3 = 8، ثم 8 × 2 = 16 صندوقاً.` },
+
+      { id: `fe9`, lesson: `3-5`, q: `٩) حل المعادلة: 4س − 5 = 19`, opts: [`س = 3.5`, `س = 6`, `س = 7`, `س = 14`], ans: 1, exp: `الدرس ٣-٥: نجمع 5: 4س = 24، ثم نقسم على 4: س = 6.` },
+      { id: `fe10`, lesson: `3-5`, q: `١٠) حل المعادلة: −3ص + 7 = 22`, opts: [`ص = −5`, `ص = 5`, `ص = −9`, `ص = 15`], ans: 0, exp: `الدرس ٣-٥: نطرح 7: −3ص = 15، ثم نقسم على −3: ص = −5.` },
+
+      { id: `fe11`, lesson: `3-6`, q: `١١) مستطيل مساحته ٨٤ سم² وعرضه ٧ سم. ما طوله؟`, opts: [`11 سم`, `12 سم`, `14 سم`, `35 سم`], ans: 1, exp: `الدرس ٣-٦: 84 = ل × 7 ← ل = 84 ÷ 7 = 12 سم.` },
+      { id: `fe12`, lesson: `3-6`, q: `١٢) برواز مستطيل محيطه ٣٨ سم وطوله ١٢ سم. ما عرضه؟`, opts: [`7 سم`, `14 سم`, `26 سم`, `19 سم`], ans: 0, exp: `الدرس ٣-٦: 38 = 2(12) + 2ض ← 38 = 24 + 2ض ← 14 = 2ض ← ض = 7 سم.` },
+
+      { id: `fe13`, lesson: `3-7`, q: `١٣) في الدالة ص = 3س − 1، ما الزوج المرتب الناتج عند س = 2؟`, opts: [`(2، 6)`, `(2، 5)`, `(5، 2)`, `(2، 7)`], ans: 1, exp: `الدرس ٣-٧: ص = 3(2) − 1 = 5، إذن الزوج المرتب هو (2، 5).` },
+      { id: `fe14`, lesson: `3-7`, q: `١٤) إذا مثّلنا المعادلة ص = 2س بيانياً، فالشكل الناتج يكون:`, opts: [`منحنى دائرياً`, `خطاً مستقيماً يمر بنقطة الأصل`, `نقطة واحدة فقط`, `مربعاً`], ans: 1, exp: `الدرس ٣-٧: ص = 2س معادلة خطية وعند س = 0 تكون ص = 0، فتُرسَم كخط مستقيم يمر بنقطة الأصل (0، 0).` }
+    ];
+
+    /* =====================================================================
+       PERSISTENT STATE
+       ===================================================================== */
+    let appState = {
+      practiceAnswers: {},
+      chapterTestAnswers: { mid: {}, chap: {}, cum: {} },
+      chapterTestGraded: { mid: false, chap: false, cum: false },
+      finalAnswers: {},
+      finalGraded: false
+    };
+
+    let activeChapterTab = 'mid';
+    let finalTimerSeconds = 1200;
+    let finalTimerInterval = null;
+    let readinessChartInstance = null;
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore transient save issues */
+        }
+      }
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* =====================================================================
+       LAB 3-1: VERBAL TO ALGEBRAIC TRANSLATOR
+       ===================================================================== */
+    const LAB31_DATA = [
+      {
+        tokens: [
+          { ar: `أكبر من`, sym: `+` },
+          { ar: `عدد`, sym: `س` },
+          { ar: `بمقدار ٦`, sym: `6` }
+        ],
+        expr: `س + 6`,
+        note: `«أكبر من» تعني نبدأ بالمتغير س ونضيف إليه 6.`
+      },
+      {
+        tokens: [
+          { ar: `أقل من`, sym: `−` },
+          { ar: `عدد`, sym: `س` },
+          { ar: `بـ ٥`, sym: `5` },
+          { ar: `يساوي ١١`, sym: `= 11` }
+        ],
+        expr: `س − 5 = 11`,
+        note: `تنبيه مهم: في عبارة «أقل من س بـ ٥» نكتب س أولاً ثم − 5 وليس العكس!`
+      },
+      {
+        tokens: [
+          { ar: `مثلا عدد`, sym: `2س` },
+          { ar: `مضافاً إليه`, sym: `+` },
+          { ar: `٤`, sym: `4` }
+        ],
+        expr: `2س + 4`,
+        note: `كلمة «مثلا» تعني الضرب في 2، وهذه عبارة جبرية لعدم وجود إشارة يساوي.`
+      },
+      {
+        tokens: [
+          { ar: `ثلاثة أمثال`, sym: `3 ×` },
+          { ar: `عمر أحمد`, sym: `ع` },
+          { ar: `يساوي ٣٦`, sym: `= 36` }
+        ],
+        expr: `3ع = 36`,
+        note: `اخترنا المتغير (ع) ليمثل العمر، و«ثلاثة أمثال» تعني 3ع.`
+      },
+      {
+        tokens: [
+          { ar: `ناتج قسمة عدد`, sym: `س ÷` },
+          { ar: `على ٤`, sym: `4` },
+          { ar: `يساوي ٩`, sym: `= 9` }
+        ],
+        expr: `س ÷ 4 = 9`,
+        note: `يمكن كتابتها أيضاً على صورة كسر: س / 4 = 9.`
+      },
+      {
+        tokens: [
+          { ar: `الفرق بين ١٨`, sym: `18 −` },
+          { ar: `وعدد ما`, sym: `س` },
+          { ar: `يساوي ٧`, sym: `= 7` }
+        ],
+        expr: `18 − س = 7`,
+        note: `في «الفرق بين أ و ب» نضع المذكور أولاً (18) ثم نطرح الثاني (س).`
+      }
+    ];
+
+    function updateLab31() {
+      const sel = document.getElementById('lab31-select');
+      const stage = document.getElementById('lab31-stage');
+      const note = document.getElementById('lab31-note');
+      if (!sel || !stage || !note) return;
+      const item = LAB31_DATA[Number(sel.value)] || LAB31_DATA[0];
+      let html = `<div class="word-map-grid">`;
+      item.tokens.forEach(function (t) {
+        html += `<div class="word-token"><span class="ar">${t.ar}</span><span class="sym">${t.sym}</span></div>`;
+      });
+      html += `</div>`;
+      html += `<div style="text-align:center;"><span class="math-box" style="font-size:1.35rem;">${item.expr}</span></div>`;
+      stage.innerHTML = html;
+      note.textContent = item.note;
+    }
+
+    /* =====================================================================
+       LAB 3-2: BALANCE SCALE SIMULATOR
+       ===================================================================== */
+    const LAB32_EQS = [
+      { label: `س + 4 = 11`, initOffset: 4, initRight: 11, target: 7, ops: [-4, 4, -1, 1] },
+      { label: `س − 5 = 8`, initOffset: -5, initRight: 8, target: 13, ops: [5, -5, 1, -1] },
+      { label: `س + 7 = 3`, initOffset: 7, initRight: 3, target: -4, ops: [-7, 7, -3, 3] },
+      { label: `س − 6 = −2`, initOffset: -6, initRight: -2, target: 4, ops: [6, -6, 2, -2] }
+    ];
+    let lab32State = { offset: 4, right: 11, target: 7 };
+
+    function initLab32() {
+      const sel = document.getElementById('lab32-eq');
+      if (!sel) return;
+      const eq = LAB32_EQS[Number(sel.value)] || LAB32_EQS[0];
+      lab32State = { offset: eq.initOffset, right: eq.initRight, target: eq.target, ops: eq.ops };
+      renderLab32();
+      const fb = document.getElementById('lab32-feedback');
+      if (fb) {
+        fb.className = `lab-feedback`;
+        fb.textContent = `طبّق نفس العملية على كلا الطرفين لتبقى س وحدها في كفة اليمين.`;
+      }
+    }
+
+    function applyLab32Op(delta) {
+      lab32State.offset += delta;
+      lab32State.right += delta;
+      renderLab32();
+      const fb = document.getElementById('lab32-feedback');
+      if (!fb) return;
+      if (lab32State.offset === 0) {
+        fb.className = `lab-feedback is-good`;
+        fb.textContent = `أحسنت! الميزان متزن و س = ${lab32State.right}. التحقق: (${lab32State.right}) تعيد الطرفين متساويين.`;
+      } else {
+        fb.className = `lab-feedback is-warn`;
+        const needed = -lab32State.offset;
+        const signStr = needed > 0 ? `+${needed}` : `${needed}`;
+        fb.textContent = `تم تطبيق (${delta > 0 ? `+${delta}` : delta}) على الطرفين. لعزل س الآن تحتاج (${signStr}).`;
+      }
+    }
+
+    function renderLab32() {
+      const svg = document.getElementById('lab32-svg');
+      const btns = document.getElementById('lab32-buttons');
+      if (!svg || !btns) return;
+
+      const off = lab32State.offset;
+      let leftText = `س`;
+      if (off > 0) leftText = `س + ${off}`;
+      else if (off < 0) leftText = `س − ${Math.abs(off)}`;
+      const rightText = `${lab32State.right}`;
+      const solved = off === 0;
+
+      const ink = getCssToken('--outline');
+      const blue = getCssToken('--primary');
+      const yellow = getCssToken('--primary-container');
+      const white = getCssToken('--surface-container-low');
+      const good = getCssToken('--positive-bg');
+
+      svg.innerHTML = `
+        <line x1="210" y1="30" x2="210" y2="150" stroke="${ink}" stroke-width="4" />
+        <polygon points="180,155 240,155 225,135 195,135" fill="${ink}" />
+        <line x1="75" y1="55" x2="345" y2="55" stroke="${ink}" stroke-width="4" stroke-linecap="round" />
+        <circle cx="210" cy="55" r="7" fill="${yellow}" stroke="${ink}" stroke-width="2" />
+        <!-- Right Pan (in RTL this holds left side of equation) -->
+        <line x1="345" y1="55" x2="345" y2="85" stroke="${ink}" stroke-width="2" />
+        <rect x="275" y="85" width="140" height="44" rx="6" fill="${solved ? good : white}" stroke="${ink}" stroke-width="2.5" />
+        <text x="345" y="113" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="18" fill="${ink}">${leftText}</text>
+        <!-- Equals Badge -->
+        <rect x="192" y="16" width="36" height="24" rx="12" fill="${blue}" stroke="${ink}" stroke-width="2" />
+        <text x="210" y="33" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="16" fill="${white}">=</text>
+        <!-- Left Pan -->
+        <line x1="75" y1="55" x2="75" y2="85" stroke="${ink}" stroke-width="2" />
+        <rect x="5" y="85" width="140" height="44" rx="6" fill="${solved ? good : yellow}" stroke="${ink}" stroke-width="2.5" />
+        <text x="75" y="113" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="18" fill="${ink}">${rightText}</text>
+      `;
+
+      let bHtml = ``;
+      (lab32State.ops || [-4, 4, -1, 1]).forEach(function (op) {
+        const lbl = op > 0 ? `أضف +${op} للطرفين` : `اطرح −${Math.abs(op)} من الطرفين`;
+        bHtml += `<button type="button" class="btn ${op > 0 ? 'btn-secondary' : 'btn-primary'}" onclick="applyLab32Op(${op})">${lbl}</button>`;
+      });
+      btns.innerHTML = bHtml;
+    }
+
+    /* =====================================================================
+       LAB 3-3: MULTIPLICATION EQUATIONS
+       ===================================================================== */
+    const LAB33_EQS = [
+      { coeff: 3, rhs: 12, label: `3س = 12` },
+      { coeff: 4, rhs: 20, label: `4س = 20` },
+      { coeff: -5, rhs: 35, label: `−5س = 35` },
+      { coeff: 6, rhs: -42, label: `6س = −42` }
+    ];
+
+    function updateLab33(divided) {
+      const sel = document.getElementById('lab33-eq');
+      const stage = document.getElementById('lab33-stage');
+      const fb = document.getElementById('lab33-feedback');
+      if (!sel || !stage || !fb) return;
+
+      const eq = LAB33_EQS[Number(sel.value)] || LAB33_EQS[0];
+      const count = Math.abs(eq.coeff);
+      const ans = eq.rhs / eq.coeff;
+
+      let boxes = ``;
+      for (let i = 0; i < count; i++) {
+        boxes += `<div class="word-token" style="min-width:54px;">
+          <span class="ar">${eq.coeff < 0 ? '−س' : 'س'}</span>
+          <span class="sym">${divided ? (eq.coeff < 0 ? -ans : ans) : '?'}</span>
+        </div>`;
+      }
+
+      if (!divided) {
+        stage.innerHTML = `
+          <div style="text-align:center;"><span class="math-box">${eq.label}</span></div>
+          <div class="word-map-grid">${boxes}</div>
+        `;
+        fb.className = `lab-feedback`;
+        fb.textContent = `لدينا ${count} مجموعات متساوية مجموعها الكلي ${eq.rhs}. اضغط لقسمة الطرفين على (${eq.coeff}).`;
+      } else {
+        stage.innerHTML = `
+          <div style="text-align:center;">
+            <span class="math-box">${eq.label}</span>
+            <span style="margin-inline:8px; font-weight:800;">← ÷ (${eq.coeff}) للطرفين ←</span>
+            <span class="math-box" style="background:var(--positive-bg); color:var(--positive);">س = ${ans}</span>
+          </div>
+          <div class="word-map-grid">${boxes}</div>
+        `;
+        fb.className = `lab-feedback is-good`;
+        fb.textContent = `قسمنا ${eq.rhs} ÷ (${eq.coeff}) = ${ans}. التحقق: (${eq.coeff}) × (${ans}) = ${eq.rhs}.`;
+      }
+    }
+
+    /* =====================================================================
+       LAB 3-4: WORK BACKWARD MACHINE
+       ===================================================================== */
+    const LAB34_PROBS = [
+      {
+        title: `عدد ضُرب في ٣ ثم أضيف إليه ٥ فأصبح الناتج ٢٦`,
+        forward: [`عدد مجهول`, `× 3`, `+ 5`, `الناتج = 26`],
+        backward: [
+          { op: `ابدأ من النهاية`, val: 26 },
+          { op: `عكس (+ 5) هو (− 5)`, val: 21 },
+          { op: `عكس (× 3) هو (÷ 3)`, val: 7 }
+        ]
+      },
+      {
+        title: `عدد قُسم على ٢ ثم طُرح منه ٤ فأصبح الناتج ٨`,
+        forward: [`عدد مجهول`, `÷ 2`, `− 4`, `الناتج = 8`],
+        backward: [
+          { op: `ابدأ من النهاية`, val: 8 },
+          { op: `عكس (− 4) هو (+ 4)`, val: 12 },
+          { op: `عكس (÷ 2) هو (× 2)`, val: 24 }
+        ]
+      },
+      {
+        title: `طُرح ١٢ من مصروف ثم ضُرب الباقي في ٢ فأصبح ٣٠`,
+        forward: [`المبلغ الأصلي`, `− 12`, `× 2`, `الناتج = 30`],
+        backward: [
+          { op: `ابدأ من النهاية`, val: 30 },
+          { op: `عكس (× 2) هو (÷ 2)`, val: 15 },
+          { op: `عكس (− 12) هو (+ 12)`, val: 27 }
+        ]
+      }
+    ];
+    let lab34Step = 0;
+
+    function initLab34() {
+      lab34Step = 0;
+      renderLab34();
+      const fb = document.getElementById('lab34-feedback');
+      if (fb) {
+        fb.className = `lab-feedback`;
+        fb.textContent = `اضغط «نفّذ الخطوة العكسية التالية» للسير من الناتج النهائي إلى البداية.`;
+      }
+    }
+
+    function stepLab34() {
+      const sel = document.getElementById('lab34-prob');
+      if (!sel) return;
+      const prob = LAB34_PROBS[Number(sel.value)] || LAB34_PROBS[0];
+      if (lab34Step < prob.backward.length - 1) {
+        lab34Step++;
+      }
+      renderLab34();
+      const fb = document.getElementById('lab34-feedback');
+      if (!fb) return;
+      const cur = prob.backward[lab34Step];
+      if (lab34Step === prob.backward.length - 1) {
+        fb.className = `lab-feedback is-good`;
+        fb.textContent = `وصلنا! القيمة الأصلية في البداية هي ${cur.val}.`;
+      } else {
+        fb.className = `lab-feedback`;
+        fb.textContent = `الخطوة: ${cur.op} ← الناتج المؤقت = ${cur.val}.`;
+      }
+    }
+
+    function renderLab34() {
+      const sel = document.getElementById('lab34-prob');
+      const stage = document.getElementById('lab34-stage');
+      if (!sel || !stage) return;
+      const prob = LAB34_PROBS[Number(sel.value)] || LAB34_PROBS[0];
+
+      let html = `<div style="font-weight:700; text-align:center;">${prob.title}</div>`;
+      html += `<div style="font-size:var(--label-size); color:var(--on-surface-variant); text-align:center;">المسار الأمامي:</div>`;
+      html += `<div class="flow-chain">`;
+      prob.forward.forEach(function (item, i) {
+        html += `<div class="flow-node">${item}</div>`;
+        if (i < prob.forward.length - 1) html += `<span style="font-weight:900;">←</span>`;
+      });
+      html += `</div>`;
+
+      html += `<div style="font-size:var(--label-size); color:var(--tertiary); font-weight:700; text-align:center;">الحل العكسي (من النهاية للبداية):</div>`;
+      html += `<div class="flow-chain">`;
+      prob.backward.forEach(function (step, idx) {
+        const cls = idx === lab34Step ? (idx === prob.backward.length - 1 ? 'is-solved' : 'is-active') : (idx < lab34Step ? 'is-solved' : '');
+        const shown = idx <= lab34Step ? step.val : '?';
+        html += `<div class="flow-node ${cls}"><div style="font-size:0.78rem;">${step.op}</div><div style="font-size:1.25rem;">${shown}</div></div>`;
+        if (idx < prob.backward.length - 1) html += `<span style="font-weight:900;">←</span>`;
+      });
+      html += `</div>`;
+      stage.innerHTML = html;
+    }
+
+    /* =====================================================================
+       LAB 3-5: TWO-STEP EQUATION LAB
+       ===================================================================== */
+    const LAB35_EQS = [
+      { a: 3, b: 4, c: 19, str: `3س + 4 = 19`, step1Btn: `اطرح 4 من الطرفين`, step2Btn: `اقسم الطرفين على 3`, mid: `3س = 15`, ans: `س = 5` },
+      { a: 2, b: -7, c: 9, str: `2س − 7 = 9`, step1Btn: `اجمع 7 للطرفين`, step2Btn: `اقسم الطرفين على 2`, mid: `2س = 16`, ans: `س = 8` },
+      { a: -2, b: 6, c: 14, str: `−2س + 6 = 14`, step1Btn: `اطرح 6 من الطرفين`, step2Btn: `اقسم الطرفين على −2`, mid: `−2س = 8`, ans: `س = −4` },
+      { a: 5, b: -3, c: -18, str: `5س − 3 = −18`, step1Btn: `اجمع 3 للطرفين`, step2Btn: `اقسم الطرفين على 5`, mid: `5س = −15`, ans: `س = −3` }
+    ];
+    let lab35Progress = 0;
+
+    function initLab35() {
+      lab35Progress = 0;
+      renderLab35();
+      const fb = document.getElementById('lab35-feedback');
+      if (fb) {
+        fb.className = `lab-feedback`;
+        fb.textContent = `اختر الخطوة الأولى الصحيحة لحل المعادلة.`;
+      }
+    }
+
+    function tryLab35(stepClicked) {
+      const sel = document.getElementById('lab35-eq');
+      const fb = document.getElementById('lab35-feedback');
+      if (!sel || !fb) return;
+      const eq = LAB35_EQS[Number(sel.value)] || LAB35_EQS[0];
+
+      if (lab35Progress === 0 && stepClicked === 2) {
+        fb.className = `lab-feedback is-warn`;
+        fb.textContent = `تذكّر: في المعادلات ذات الخطوتين نتخلص من الجمع أو الطرح أولاً قبل القسمة على المعامل!`;
+        return;
+      }
+      if (lab35Progress === 0 && stepClicked === 1) {
+        lab35Progress = 1;
+        renderLab35();
+        fb.className = `lab-feedback`;
+        fb.textContent = `ممتاز! تخلصنا من الثابت فأصبحت المعادلة ${eq.mid}. الآن نفّذ الخطوة الثانية.`;
+        return;
+      }
+      if (lab35Progress === 1 && stepClicked === 2) {
+        lab35Progress = 2;
+        renderLab35();
+        fb.className = `lab-feedback is-good`;
+        fb.textContent = `عمل رائع! وصلنا إلى الحل النهائي: ${eq.ans}.`;
+      }
+    }
+
+    function renderLab35() {
+      const sel = document.getElementById('lab35-eq');
+      const disp = document.getElementById('lab35-display');
+      const acts = document.getElementById('lab35-actions');
+      if (!sel || !disp || !acts) return;
+      const eq = LAB35_EQS[Number(sel.value)] || LAB35_EQS[0];
+
+      let shownEq = eq.str;
+      if (lab35Progress === 1) shownEq = eq.mid;
+      if (lab35Progress === 2) shownEq = eq.ans;
+
+      disp.innerHTML = `<span class="math-box" style="font-size:1.35rem; ${lab35Progress === 2 ? 'background:var(--positive-bg); color:var(--positive);' : ''}">${shownEq}</span>`;
+
+      acts.innerHTML = `
+        <button type="button" class="btn btn-secondary" ${lab35Progress >= 1 ? 'disabled' : ''} onclick="tryLab35(1)">${eq.step1Btn}</button>
+        <button type="button" class="btn btn-primary" ${lab35Progress >= 2 ? 'disabled' : ''} onclick="tryLab35(2)">${eq.step2Btn}</button>
+      `;
+    }
+
+    /* =====================================================================
+       LAB 3-6: PERIMETER & AREA SVG EXPLORER
+       ===================================================================== */
+    function updateLab36() {
+      const lEl = document.getElementById('lab36-l');
+      const wEl = document.getElementById('lab36-w');
+      const lVal = document.getElementById('lab36-l-val');
+      const wVal = document.getElementById('lab36-w-val');
+      const svg = document.getElementById('lab36-svg');
+      const perimEl = document.getElementById('lab36-perim');
+      const areaEl = document.getElementById('lab36-area');
+      if (!lEl || !wEl || !svg || !perimEl || !areaEl) return;
+
+      const L = Number(lEl.value);
+      const W = Number(wEl.value);
+      if (lVal) lVal.textContent = String(L);
+      if (wVal) wVal.textContent = String(W);
+
+      const perim = 2 * L + 2 * W;
+      const area = L * W;
+      perimEl.textContent = `المحيط = 2(${L}) + 2(${W}) = ${perim} سم`;
+      areaEl.textContent = `المساحة = ${L} × ${W} = ${area} سم²`;
+
+      const unit = 20;
+      const rw = L * unit;
+      const rh = W * unit;
+      const ox = (400 - rw) / 2;
+      const oy = (210 - rh) / 2;
+
+      const ink = getCssToken('--outline');
+      const yellow = getCssToken('--primary-container');
+      const blue = getCssToken('--primary');
+      const pink = getCssToken('--secondary');
+
+      let gridLines = ``;
+      for (let i = 1; i < L; i++) {
+        gridLines += `<line x1="${ox + i * unit}" y1="${oy}" x2="${ox + i * unit}" y2="${oy + rh}" stroke="${ink}" stroke-width="1" stroke-opacity="0.3" />`;
+      }
+      for (let j = 1; j < W; j++) {
+        gridLines += `<line x1="${ox}" y1="${oy + j * unit}" x2="${ox + rw}" y2="${oy + j * unit}" stroke="${ink}" stroke-width="1" stroke-opacity="0.3" />`;
+      }
+
+      svg.innerHTML = `
+        <rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" fill="${yellow}" stroke="${blue}" stroke-width="4" />
+        ${gridLines}
+        <text x="200" y="${oy - 8}" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="14" fill="${blue}">ل = ${L} سم</text>
+        <text x="${ox + rw + 8}" y="${oy + rh / 2 + 5}" text-anchor="start" font-family="Cairo, sans-serif" font-weight="800" font-size="14" fill="${ink}">ض = ${W} سم</text>
+        <rect x="12" y="12" width="12" height="12" fill="${yellow}" stroke="${ink}" stroke-width="1.5" />
+        <text x="28" y="22" font-family="Cairo, sans-serif" font-weight="700" font-size="12" fill="${ink}">1 سم²</text>
+        <line x1="12" y1="36" x2="26" y2="36" stroke="${blue}" stroke-width="4" />
+        <text x="30" y="40" font-family="Cairo, sans-serif" font-weight="700" font-size="12" fill="${blue}">المحيط</text>
+      `;
+    }
+
+    /* =====================================================================
+       LAB 3-7: LINEAR FUNCTION TABLE & COORDINATE PLANE
+       ===================================================================== */
+    function updateLab37() {
+      const mEl = document.getElementById('lab37-m');
+      const bEl = document.getElementById('lab37-b');
+      const mVal = document.getElementById('lab37-m-val');
+      const bVal = document.getElementById('lab37-b-val');
+      const formulaEl = document.getElementById('lab37-formula');
+      const tbody = document.getElementById('lab37-tbody');
+      const svg = document.getElementById('lab37-svg');
+      if (!mEl || !bEl || !formulaEl || !tbody || !svg) return;
+
+      const m = Number(mEl.value);
+      const b = Number(bEl.value);
+      if (mVal) mVal.textContent = String(m);
+      if (bVal) bVal.textContent = String(b);
+
+      let fText = `ص = `;
+      if (m === 0) {
+        fText += `${b}`;
+      } else {
+        if (m === 1) fText += `س`;
+        else if (m === -1) fText += `−س`;
+        else fText += `${m}س`;
+        if (b > 0) fText += ` + ${b}`;
+        else if (b < 0) fText += ` − ${Math.abs(b)}`;
+      }
+      formulaEl.textContent = fText;
+
+      const xs = [-2, -1, 0, 1, 2];
+      let rowsHtml = ``;
+      const pts = [];
+      xs.forEach(function (x) {
+        const y = m * x + b;
+        pts.push({ x: x, y: y });
+        rowsHtml += `<tr><td><bdi dir="ltr">${x}</bdi></td><td><bdi dir="ltr">${y}</bdi></td><td>(<bdi dir="ltr">${x}</bdi>، <bdi dir="ltr">${y}</bdi>)</td></tr>`;
+      });
+      tbody.innerHTML = rowsHtml;
+
+      const size = 260;
+      const cx = size / 2;
+      const cy = size / 2;
+      const scale = 20;
+
+      const gridCol = getCssToken('--outline-variant');
+      const ink = getCssToken('--outline');
+      const blue = getCssToken('--primary');
+      const mag = getCssToken('--tertiary');
+
+      let grid = ``;
+      for (let g = -5; g <= 5; g++) {
+        const px = cx + g * scale;
+        const py = cy - g * scale;
+        grid += `<line x1="${px}" y1="10" x2="${px}" y2="250" stroke="${gridCol}" stroke-width="1" />`;
+        grid += `<line x1="10" y1="${py}" x2="250" y2="${py}" stroke="${gridCol}" stroke-width="1" />`;
+      }
+
+      const x1 = -4, y1 = m * x1 + b;
+      const x2 = 4, y2 = m * x2 + b;
+
+      let dots = ``;
+      const dotStroke = getCssToken('--on-primary');
+      pts.forEach(function (p) {
+        const sx = cx + p.x * scale;
+        const sy = cy - p.y * scale;
+        if (sy >= 12 && sy <= 248) {
+          dots += `<circle cx="${sx}" cy="${sy}" r="5.5" fill="${mag}" stroke="${dotStroke}" stroke-width="2" />`;
+        }
+      });
+
+      svg.innerHTML = `
+        ${grid}
+        <line x1="10" y1="${cy}" x2="250" y2="${cy}" stroke="${ink}" stroke-width="2" />
+        <line x1="${cx}" y1="10" x2="${cx}" y2="250" stroke="${ink}" stroke-width="2" />
+        <text x="244" y="${cy - 6}" font-family="Cairo, sans-serif" font-weight="800" font-size="12" fill="${ink}">س</text>
+        <text x="${cx + 8}" y="20" font-family="Cairo, sans-serif" font-weight="800" font-size="12" fill="${ink}">ص</text>
+        <line x1="${cx + x1 * scale}" y1="${cy - y1 * scale}" x2="${cx + x2 * scale}" y2="${cy - y2 * scale}" stroke="${blue}" stroke-width="3" stroke-linecap="round" />
+        ${dots}
+      `;
+    }
+
+    /* =====================================================================
+       PRACTICE EXERCISES RENDERING & GRADING (LESSONS 3-1 TO 3-7)
+       ===================================================================== */
+    function renderAllLessonPractice() {
+      LESSON_META.forEach(function (meta) {
+        const container = document.getElementById(`practice-${meta.id}`);
+        if (!container) return;
+        const list = LESSON_PRACTICE[meta.id] || [];
+        let html = ``;
+        list.forEach(function (item) {
+          const chosen = appState.practiceAnswers[item.id];
+          const answered = chosen !== undefined;
+          const isRight = answered && chosen === item.ans;
+
+          html += `<div class="q-card">
+            <div class="q-title">${item.q}</div>
+            <div class="q-options">`;
+          item.opts.forEach(function (opt, idx) {
+            let cls = `opt-btn`;
+            if (answered) {
+              if (idx === item.ans) cls += ` is-correct`;
+              else if (idx === chosen) cls += ` is-wrong`;
+            }
+            html += `<button type="button" class="${cls}" onclick="answerLessonQ('${meta.id}', '${item.id}', ${idx})">
+              <span>${opt}</span>
+              <span>${answered && idx === item.ans ? '✓' : (answered && idx === chosen ? '✕' : '')}</span>
+            </button>`;
+          });
+          html += `</div>
+            <div class="q-explain ${answered ? 'show ' + (isRight ? 'ok' : 'bad') : ''}">
+              ${answered ? item.exp : ''}
+            </div>
+          </div>`;
+        });
+        container.innerHTML = html;
+      });
+      updateProgressKPIs();
+    }
+
+    function answerLessonQ(lessonId, qId, optIdx) {
+      appState.practiceAnswers[qId] = optIdx;
+      renderAllLessonPractice();
+      saveAppState();
+    }
+
+    function updateProgressKPIs() {
+      let masteredCount = 0;
+      let totalCorrect = 0;
+
+      LESSON_META.forEach(function (meta) {
+        const list = LESSON_PRACTICE[meta.id] || [];
+        let lessonCorrect = 0;
+        list.forEach(function (item) {
+          if (appState.practiceAnswers[item.id] === item.ans) {
+            lessonCorrect++;
+            totalCorrect++;
+          }
+        });
+
+        const progEl = document.getElementById(`prog-${meta.id}`);
+        if (progEl) progEl.textContent = `${lessonCorrect} / ${list.length} صحيح`;
+
+        const badgeEl = document.getElementById(`badge-${meta.id}`);
+        const navEl = document.getElementById(`nav-${meta.id}`);
+        if (lessonCorrect === list.length && list.length > 0) {
+          masteredCount++;
+          if (badgeEl) {
+            badgeEl.textContent = `تم الإتقان`;
+            badgeEl.className = `stamp stamp-done`;
+          }
+          if (navEl) navEl.classList.add('is-done');
+        } else {
+          if (badgeEl) {
+            badgeEl.textContent = `قيد الدراسة`;
+            badgeEl.className = `stamp stamp-outline`;
+          }
+          if (navEl) navEl.classList.remove('is-done');
+        }
+      });
+
+      const kpiL = document.getElementById('kpi-lessons');
+      const kpiP = document.getElementById('kpi-practice');
+      const kpiR = document.getElementById('kpi-readiness');
+      const kpiRN = document.getElementById('kpi-readiness-note');
+
+      if (kpiL) kpiL.textContent = `${masteredCount} / 7`;
+      if (kpiP) kpiP.textContent = `${totalCorrect} / 21`;
+
+      if (appState.finalGraded) {
+        let feOk = 0;
+        FINAL_EXAM_QUESTIONS.forEach(function (q) {
+          if (appState.finalAnswers[q.id] === q.ans) feOk++;
+        });
+        const pct = Math.round((feOk / FINAL_EXAM_QUESTIONS.length) * 100);
+        if (kpiR) kpiR.textContent = `${pct}%`;
+        if (kpiRN) kpiRN.textContent = pct >= 80 ? `جاهزية ممتازة للاختبار` : `تحتاج مراجعة بعض الدروس`;
+      } else {
+        if (kpiR) kpiR.textContent = `لم يُختبر`;
+        if (kpiRN) kpiRN.textContent = `أكمل الاختبار النهائي لقياس مستواك`;
+      }
+    }
+
+    /* =====================================================================
+       CHAPTER TESTS (MID, CHAPTER, CUMULATIVE)
+       ===================================================================== */
+    function switchChapterTest(tabKey) {
+      activeChapterTab = tabKey;
+      ['mid', 'chap', 'cum'].forEach(function (k) {
+        const b = document.getElementById(`tab-${k}`);
+        if (b) b.classList.toggle('is-active', k === tabKey);
+      });
+      renderChapterTest();
+    }
+
+    function renderChapterTest() {
+      const data = CHAPTER_TESTS[activeChapterTab];
+      const descEl = document.getElementById('ct-desc');
+      const progEl = document.getElementById('ct-progress');
+      const listEl = document.getElementById('ct-questions');
+      const msgEl = document.getElementById('ct-msg');
+      const resEl = document.getElementById('ct-result');
+      if (!data || !listEl) return;
+
+      if (descEl) descEl.textContent = data.desc;
+      if (msgEl) msgEl.textContent = ``;
+
+      const answers = appState.chapterTestAnswers[activeChapterTab] || {};
+      const graded = Boolean(appState.chapterTestGraded[activeChapterTab]);
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      let html = ``;
+      data.questions.forEach(function (q, idx) {
+        const chosen = answers[q.id];
+        const hasAns = chosen !== undefined;
+        if (hasAns) answeredCount++;
+        const isRight = hasAns && chosen === q.ans;
+        if (graded && isRight) correctCount++;
+
+        html += `<div class="q-card">
+          <div class="q-title">${idx + 1}) ${q.q}</div>
+          <div class="q-options">`;
+        q.opts.forEach(function (opt, oIdx) {
+          let cls = `opt-btn`;
+          if (graded) {
+            if (oIdx === q.ans) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          } else if (oIdx === chosen) {
+            cls += ` is-selected`;
+          }
+          html += `<button type="button" class="${cls}" ${graded ? 'disabled' : ''} onclick="selectChapterTestAns('${q.id}', ${oIdx})">
+            <span>${opt}</span>
+            <span>${graded && oIdx === q.ans ? '✓' : (graded && oIdx === chosen ? '✕' : (oIdx === chosen ? '●' : ''))}</span>
+          </button>`;
+        });
+        html += `</div>
+          <div class="q-explain ${graded ? 'show ' + (isRight ? 'ok' : 'bad') : ''}">
+            ${graded ? q.exp : ''}
+          </div>
+        </div>`;
+      });
+
+      listEl.innerHTML = html;
+      if (progEl) progEl.textContent = `أجبت على ${answeredCount} من ${data.questions.length}`;
+
+      if (resEl) {
+        if (graded) {
+          const pct = Math.round((correctCount / data.questions.length) * 100);
+          resEl.classList.add('show');
+          const titleEl = document.getElementById('ct-score-title');
+          const pctEl = document.getElementById('ct-score-pct');
+          const advEl = document.getElementById('ct-score-advice');
+          if (titleEl) titleEl.textContent = `درجتك: ${correctCount} من ${data.questions.length}`;
+          if (pctEl) pctEl.textContent = `${pct}%`;
+          if (advEl) {
+            advEl.textContent = pct >= 80
+              ? `أداء متميز! استوعبت أفكار هذا الاختبار بشكل ممتاز.`
+              : `نتيجة جيدة كبداية؛ راجع الشرح أسفل الأسئلة التي أخطأت فيها ثم أعد المحاولة.`;
+          }
+        } else {
+          resEl.classList.remove('show');
+        }
+      }
+    }
+
+    function selectChapterTestAns(qId, optIdx) {
+      if (appState.chapterTestGraded[activeChapterTab]) return;
+      if (!appState.chapterTestAnswers[activeChapterTab]) {
+        appState.chapterTestAnswers[activeChapterTab] = {};
+      }
+      appState.chapterTestAnswers[activeChapterTab][qId] = optIdx;
+      renderChapterTest();
+      saveAppState();
+    }
+
+    function gradeChapterTest() {
+      const data = CHAPTER_TESTS[activeChapterTab];
+      const answers = appState.chapterTestAnswers[activeChapterTab] || {};
+      const msgEl = document.getElementById('ct-msg');
+      const unanswered = data.questions.filter(function (q) { return answers[q.id] === undefined; }).length;
+      if (unanswered > 0) {
+        if (msgEl) msgEl.textContent = `تبقّى ${unanswered} سؤالاً لم تجب عنه بعد — أجب على جميع الأسئلة أولاً.`;
+        return;
+      }
+      appState.chapterTestGraded[activeChapterTab] = true;
+      renderChapterTest();
+      saveAppState();
+    }
+
+    function resetChapterTest() {
+      appState.chapterTestAnswers[activeChapterTab] = {};
+      appState.chapterTestGraded[activeChapterTab] = false;
+      renderChapterTest();
+      saveAppState();
+    }
+
+    /* =====================================================================
+       FINAL COMPREHENSIVE READINESS EXAM
+       ===================================================================== */
+    function toggleFinalTimer() {
+      const btn = document.getElementById('fe-timer-btn');
+      if (finalTimerInterval) {
+        clearInterval(finalTimerInterval);
+        finalTimerInterval = null;
+        if (btn) btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i><span>استئناف المؤقت</span>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      if (btn) btn.innerHTML = `<i data-lucide="pause" aria-hidden="true"></i><span>إيقاف المؤقت</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      finalTimerInterval = setInterval(function () {
+        if (finalTimerSeconds > 0) {
+          finalTimerSeconds--;
+          updateFinalTimerDisplay();
+        } else {
+          clearInterval(finalTimerInterval);
+          finalTimerInterval = null;
+        }
+      }, 1000);
+    }
+
+    function updateFinalTimerDisplay() {
+      const badge = document.getElementById('fe-timer-badge');
+      if (!badge) return;
+      const mins = Math.floor(finalTimerSeconds / 60);
+      const secs = finalTimerSeconds % 60;
+      badge.textContent = `المؤقت: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderFinalExam() {
+      const strip = document.getElementById('fe-nav-strip');
+      const list = document.getElementById('fe-questions');
+      const prog = document.getElementById('fe-progress');
+      const msgEl = document.getElementById('fe-msg');
+      if (!strip || !list) return;
+      if (msgEl) msgEl.textContent = ``;
+
+      let answeredCount = 0;
+      let stripHtml = ``;
+      let listHtml = ``;
+
+      FINAL_EXAM_QUESTIONS.forEach(function (q, idx) {
+        const chosen = appState.finalAnswers[q.id];
+        const hasAns = chosen !== undefined;
+        if (hasAns) answeredCount++;
+        const isRight = hasAns && chosen === q.ans;
+
+        let dotCls = `q-dot`;
+        if (appState.finalGraded) {
+          dotCls += isRight ? ` correct` : ` wrong`;
+        } else if (hasAns) {
+          dotCls += ` answered`;
+        }
+        stripHtml += `<button type="button" class="${dotCls}" onclick="scrollToFinalQ('${q.id}')">${idx + 1}</button>`;
+
+        listHtml += `<div class="q-card" id="card-${q.id}">
+          <div>
+            <span class="stamp stamp-outline" style="margin-bottom:var(--space-xs); font-size:0.72rem;">الدرس ${q.lesson}</span>
+            <div class="q-title">${q.q}</div>
+          </div>
+          <div class="q-options">`;
+
+        q.opts.forEach(function (opt, oIdx) {
+          let cls = `opt-btn`;
+          if (appState.finalGraded) {
+            if (oIdx === q.ans) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          } else if (oIdx === chosen) {
+            cls += ` is-selected`;
+          }
+          listHtml += `<button type="button" class="${cls}" ${appState.finalGraded ? 'disabled' : ''} onclick="selectFinalAns('${q.id}', ${oIdx})">
+            <span>${opt}</span>
+            <span>${appState.finalGraded && oIdx === q.ans ? '✓' : (appState.finalGraded && oIdx === chosen ? '✕' : (oIdx === chosen ? '●' : ''))}</span>
+          </button>`;
+        });
+
+        listHtml += `</div>
+          <div class="q-explain ${appState.finalGraded ? 'show ' + (isRight ? 'ok' : 'bad') : ''}">
+            ${appState.finalGraded ? q.exp : ''}
+          </div>
+        </div>`;
+      });
+
+      strip.innerHTML = stripHtml;
+      list.innerHTML = listHtml;
+      if (prog) prog.textContent = `${answeredCount} / ${FINAL_EXAM_QUESTIONS.length} مجاب`;
+
+      const resEl = document.getElementById('fe-result');
+      if (resEl) {
+        if (appState.finalGraded) {
+          resEl.classList.add('show');
+          renderFinalReadinessAnalytics();
+        } else {
+          resEl.classList.remove('show');
+        }
+      }
+      updateProgressKPIs();
+    }
+
+    function scrollToFinalQ(qId) {
+      const el = document.getElementById(`card-${qId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function selectFinalAns(qId, optIdx) {
+      if (appState.finalGraded) return;
+      appState.finalAnswers[qId] = optIdx;
+      renderFinalExam();
+      saveAppState();
+    }
+
+    function gradeFinalExam() {
+      const msgEl = document.getElementById('fe-msg');
+      const unanswered = FINAL_EXAM_QUESTIONS.filter(function (q) { return appState.finalAnswers[q.id] === undefined; }).length;
+      if (unanswered > 0) {
+        if (msgEl) msgEl.textContent = `أكمل الأسئلة المتبقية (${unanswered}) لحساب جاهزيتك بدقة.`;
+        return;
+      }
+      if (finalTimerInterval) {
+        clearInterval(finalTimerInterval);
+        finalTimerInterval = null;
+      }
+      appState.finalGraded = true;
+      renderFinalExam();
+      saveAppState();
+      const resEl = document.getElementById('fe-result');
+      if (resEl) resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetFinalExam() {
+      if (finalTimerInterval) {
+        clearInterval(finalTimerInterval);
+        finalTimerInterval = null;
+      }
+      finalTimerSeconds = 1200;
+      updateFinalTimerDisplay();
+      const btn = document.getElementById('fe-timer-btn');
+      if (btn) btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i><span>بدء المؤقت الاختياري</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      appState.finalAnswers = {};
+      appState.finalGraded = false;
+      renderFinalExam();
+      saveAppState();
+    }
+
+    function renderFinalReadinessAnalytics() {
+      let totalCorrect = 0;
+      const perLesson = {};
+      LESSON_META.forEach(function (m) {
+        perLesson[m.id] = { ok: 0, total: 0 };
+      });
+
+      FINAL_EXAM_QUESTIONS.forEach(function (q) {
+        perLesson[q.lesson].total++;
+        if (appState.finalAnswers[q.id] === q.ans) {
+          totalCorrect++;
+          perLesson[q.lesson].ok++;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / FINAL_EXAM_QUESTIONS.length) * 100);
+      const pctEl = document.getElementById('fe-final-pct');
+      const titleEl = document.getElementById('fe-verdict-title');
+      const stampEl = document.getElementById('fe-verdict-stamp');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      if (titleEl && stampEl) {
+        if (pct >= 85) {
+          stampEl.textContent = `جاهزية ممتازة`;
+          titleEl.textContent = `أنت مستعد تماماً للاختبار! (${totalCorrect} من 14)`;
+        } else if (pct >= 65) {
+          stampEl.textContent = `جاهزية جيدة`;
+          titleEl.textContent = `مستوى جيد مع فرصة للتحسين (${totalCorrect} من 14)`;
+        } else {
+          stampEl.textContent = `يحتاج مراجعة`;
+          titleEl.textContent = `راجع الدروس المحددة أدناه لرفع جاهزيتك (${totalCorrect} من 14)`;
+        }
+      }
+
+      const recEl = document.getElementById('fe-recommendations');
+      if (recEl) {
+        const weak = LESSON_META.filter(function (m) {
+          return perLesson[m.id].ok < perLesson[m.id].total;
+        });
+        if (weak.length === 0) {
+          recEl.innerHTML = `<div class="lab-feedback is-good">حققت الدرجة الكاملة في جميع الدروس السبعة! يمكنك الآن خوض الاختبار الفعلي بثقة تامة.</div>`;
+        } else {
+          let rHtml = ``;
+          weak.forEach(function (m) {
+            const p = Math.round((perLesson[m.id].ok / perLesson[m.id].total) * 100);
+            rHtml += `<div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); background:var(--surface-container-low); border:var(--ink-border); border-radius:var(--rounded); padding:var(--space-sm) var(--space-md);">
+              <div>
+                <strong>${m.title}</strong>
+                <div style="font-size:var(--label-size); color:var(--tertiary);">درجتك: ${p}%</div>
+              </div>
+              <a class="riso-link" href="#lesson-${m.id}">راجع الدرس ↑</a>
+            </div>`;
+          });
+          recEl.innerHTML = rHtml;
+        }
+      }
+
+      const canvas = document.getElementById('readiness-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const labels = LESSON_META.map(function (m) { return m.short; });
+      const values = LESSON_META.map(function (m) {
+        return Math.round((perLesson[m.id].ok / perLesson[m.id].total) * 100);
+      });
+      const colors = values.map(function (v) {
+        if (v === 100) return getCssToken('--data-1');
+        if (v >= 50) return getCssToken('--data-4');
+        return getCssToken('--data-2');
+      });
+
+      if (readinessChartInstance) {
+        readinessChartInstance.destroy();
+      }
+      readinessChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'نسبة الإتقان %',
+            data: values,
+            backgroundColor: colors,
+            borderColor: getCssToken('--outline'),
+            borderWidth: 2
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              min: 0,
+              max: 100,
+              grid: { color: getCssToken('--outline-variant') },
+              ticks: { color: getCssToken('--on-surface'), font: { family: 'IBM Plex Sans Arabic, sans-serif', weight: '700' } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: getCssToken('--on-surface'), font: { family: 'IBM Plex Sans Arabic, sans-serif', weight: '700' } }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    /* =====================================================================
+       EXPORT & RESET (NO ALERT / CONFIRM)
+       ===================================================================== */
+    function exportProgress() {
+      let lessonOk = 0;
+      LESSON_META.forEach(function (m) {
+        (LESSON_PRACTICE[m.id] || []).forEach(function (q) {
+          if (appState.practiceAnswers[q.id] === q.ans) lessonOk++;
+        });
+      });
+      let feOk = 0;
+      FINAL_EXAM_QUESTIONS.forEach(function (q) {
+        if (appState.finalAnswers[q.id] === q.ans) feOk++;
+      });
+      const fePct = appState.finalGraded ? Math.round((feOk / FINAL_EXAM_QUESTIONS.length) * 100) + '%' : 'لم يُختبر';
+
+      const csv = [
+        `البند,النتيجة`,
+        `تمارين الدروس الصحيحة,${lessonOk} / 21`,
+        `الاختبار النهائي الشامل,${fePct}`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: '\uFEFF' + csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'chapter3_algebra_progress.csv'
+        });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>اضغط مرة أخرى للتأكيد</span>`;
+        if (window.lucide) lucide.createIcons();
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>إعادة ضبط التقدم</span>`;
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>إعادة ضبط التقدم</span>`;
+      if (window.lucide) lucide.createIcons();
+
+      appState = {
+        practiceAnswers: {},
+        chapterTestAnswers: { mid: {}, chap: {}, cum: {} },
+        chapterTestGraded: { mid: false, chap: false, cum: false },
+        finalAnswers: {},
+        finalGraded: false
+      };
+      renderAllLessonPractice();
+      renderChapterTest();
+      renderFinalExam();
+      saveAppState();
+    }
+
+    /* =====================================================================
+       BOOT SEQUENCE
+       ===================================================================== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {
+          /* fallback to clean state */
+        }
+      }
+
+      updateLab31();
+      initLab32();
+      updateLab33(false);
+      initLab34();
+      initLab35();
+      updateLab36();
+      updateLab37();
+
+      renderAllLessonPractice();
+      renderChapterTest();
+      renderFinalExam();
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
